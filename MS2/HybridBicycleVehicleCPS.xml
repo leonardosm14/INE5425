@@ -1,0 +1,709 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN"
+    "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
+<entity name="HybridBicycleVehicleCPS_template" class="ptolemy.actor.TypedCompositeActor">
+    <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="11.1.devel">
+    </property>
+    <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={64, 27, 1856, 1053}, maximized=true}">
+    </property>
+    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1539, 910]">
+    </property>
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0048675283597408">
+    </property>
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{616.2681002475247, 358.8047648514851}">
+    </property>
+    <property name="Continuous Director" class="ptolemy.domains.continuous.kernel.ContinuousDirector">
+        <property name="stopTime" class="ptolemy.data.expr.Parameter" value="45.0">
+        </property>
+        <property name="maxStepSize" class="ptolemy.data.expr.Parameter" value="0.05">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[80.0, 55.0]">
+        </property>
+    </property>
+    <property name="Ts" class="ptolemy.data.expr.Parameter" value="0.1">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[205.0, 50.0]">
+        </property>
+        <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+        </property>
+    </property>
+    <property name="Annotation" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="ASSESSMENT TEMPLATE - Hybrid bicycle vehicle CPS.&amp;#10;VehiclePlant and Motorista have their interfaces prepared but no model behavior is supplied.&amp;#10;The student must implement the continuous plant, implement the EFSM driver, and add the CPS interfaces.&amp;#10;IMPORTANT: this template intentionally contains no PeriodicSampler and no ZeroOrderHold.&amp;#10;The supplied RecordAssembler/Display actors are auxiliary instrumentation and are not the object of assessment.">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 25.0]">
+        </property>
+    </property>
+    <property name="CyberArea" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="CYBER COMPONENT&amp;#10;Open Motorista and implement the EFSM.">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[260.0, 145.0]">
+        </property>
+    </property>
+    <property name="InterfaceArea" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="CPS INTERFACES - TO BE BUILT BY THE STUDENT&amp;#10;Plant states -&gt; sampling -&gt; Motorista&amp;#10;Motorista commands -&gt; holding -&gt; VehiclePlant">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[405.0, 360.0]">
+        </property>
+    </property>
+    <property name="PhysicalPlantArea" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="PHYSICAL PLANT&amp;#10;Open VehiclePlant and implement the bicycle-model ODEs.">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[845.0, 155.0]">
+        </property>
+    </property>
+    <property name="InstrumentationArea" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="INSTRUMENTATION PROVIDED&amp;#10;Trajectory is already connected directly to x and y for visual verification.&amp;#10;StateTable/StateTableDisplay are supplied but their signal inputs are intentionally not connected.&amp;#10;After adding the CPS interfaces, branch the sampled x,y,theta,v signals and the held a,delta signals to StateTable.&amp;#10;Use one sampled stream to trigger StateTime.">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[840.0, 615.0]">
+        </property>
+    </property>
+    <property name="StateTableInstructions" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+        <property name="text" class="ptolemy.kernel.util.StringAttribute" value="STATE TABLE CONNECTIONS&amp;#10;Connect sampled x,y,theta,v to StateTable.&amp;#10;Connect held a and delta to StateTable.&amp;#10;Connect one sampled signal to StateTime.trigger.&amp;#10;StateTable.output and StateTableDisplay are already connected.">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[855.0, 570.0]">
+        </property>
+    </property>
+    <entity name="VehiclePlant" class="ptolemy.actor.TypedCompositeActor">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[850.0, 315.0]">
+        </property>
+        <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[820, 560]">
+        </property>
+        <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{410.0, 280.0}">
+        </property>
+        <property name="L" class="ptolemy.data.expr.Parameter" value="2.70">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[95.0, 45.0]">
+            </property>
+            <property name="_editorFactory" class="ptolemy.vergil.toolbox.VisibleParameterEditorFactory">
+            </property>
+        </property>
+        <property name="PlantInstructions" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+            <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Implement here the same physical model used in the previous assessment.&amp;#10;Inputs: a and delta. Outputs: x, y, theta and v. Parameter L = 2.70 m.">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[275.0, 30.0]">
+            </property>
+        </property>
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={569, 195, 1048, 703}, maximized=false}">
+        </property>
+        <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.0">
+        </property>
+        <port name="a" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[20.0, 405.0]">
+            </property>
+        </port>
+        <port name="delta" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[30.0, 295.0]">
+            </property>
+        </port>
+        <port name="x" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[785.0, 105.0]">
+            </property>
+        </port>
+        <port name="y" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[785.0, 205.0]">
+            </property>
+        </port>
+        <port name="theta" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[785.0, 305.0]">
+            </property>
+        </port>
+        <port name="v" class="ptolemy.actor.TypedIOPort">
+            <property name="output"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+            </property>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[785.0, 405.0]">
+            </property>
+        </port>
+        <entity name="Integrator" class="ptolemy.domains.continuous.lib.Integrator">
+            <property name="initialState" class="ptolemy.actor.parameters.PortParameter" value="2.0">
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[325.0, 480.0]">
+            </property>
+        </entity>
+        <entity name="Expression" class="ptolemy.actor.lib.Expression">
+            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="( v / L )  * tan(delta)">
+            </property>
+            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+                </property>
+                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[390.0, 285.0]">
+            </property>
+            <port name="v" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+                </property>
+            </port>
+            <port name="delta" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+                </property>
+            </port>
+        </entity>
+        <entity name="Integrator2" class="ptolemy.domains.continuous.lib.Integrator">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[530.0, 285.0]">
+            </property>
+        </entity>
+        <entity name="Expression2" class="ptolemy.actor.lib.Expression">
+            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="v * cos(theta)">
+            </property>
+            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+                </property>
+                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[265.0, 105.0]">
+            </property>
+            <port name="v" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+                </property>
+            </port>
+            <port name="theta" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+                </property>
+            </port>
+        </entity>
+        <entity name="Integrator3" class="ptolemy.domains.continuous.lib.Integrator">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="{455, 100}">
+            </property>
+        </entity>
+        <entity name="Expression3" class="ptolemy.actor.lib.Expression">
+            <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="v * sin(theta)">
+            </property>
+            <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+                <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression">
+                </property>
+                <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+                </property>
+                <property name="displayHeight" class="ptolemy.data.expr.Parameter" value="10">
+                </property>
+            </property>
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[335.0, 195.0]">
+            </property>
+            <port name="v" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+                </property>
+            </port>
+            <port name="theta" class="ptolemy.actor.TypedIOPort">
+                <property name="input"/>
+                <property name="defaultValue" class="ptolemy.data.expr.Parameter">
+                </property>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double">
+                </property>
+            </port>
+        </entity>
+        <entity name="Integrator4" class="ptolemy.domains.continuous.lib.Integrator">
+            <property name="_location" class="ptolemy.kernel.util.Location" value="[470.0, 195.0]">
+            </property>
+        </entity>
+
+
+
+
+
+
+
+
+
+
+
+
+    <relation name="relation" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation3" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+            <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+            </property>
+            <vertex name="vertex1" value="{590.0, 405.0}">
+            </vertex>
+        </relation>
+        <relation name="relation4" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation6" class="ptolemy.actor.TypedIORelation">
+            <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+            </property>
+            <vertex name="vertex1" value="{660.0, 295.0}">
+            </vertex>
+        </relation>
+        <relation name="relation5" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation7" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation8" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <relation name="relation9" class="ptolemy.actor.TypedIORelation">
+        </relation>
+        <link port="a" relation="relation"/>
+        <link port="delta" relation="relation3"/>
+        <link port="x" relation="relation7"/>
+        <link port="y" relation="relation9"/>
+        <link port="theta" relation="relation6"/>
+        <link port="v" relation="relation2"/>
+        <link port="Integrator.derivative" relation="relation"/>
+        <link port="Integrator.state" relation="relation2"/>
+        <link port="Expression.output" relation="relation4"/>
+        <link port="Expression.v" relation="relation2"/>
+        <link port="Expression.delta" relation="relation3"/>
+        <link port="Integrator2.derivative" relation="relation4"/>
+        <link port="Integrator2.state" relation="relation6"/>
+        <link port="Expression2.output" relation="relation5"/>
+        <link port="Expression2.v" relation="relation2"/>
+        <link port="Expression2.theta" relation="relation6"/>
+        <link port="Integrator3.derivative" relation="relation5"/>
+        <link port="Integrator3.state" relation="relation7"/>
+        <link port="Expression3.output" relation="relation8"/>
+        <link port="Expression3.v" relation="relation2"/>
+        <link port="Expression3.theta" relation="relation6"/>
+        <link port="Integrator4.derivative" relation="relation8"/>
+        <link port="Integrator4.state" relation="relation9"/>
+    </entity>
+    <entity name="SamplerX" class="ptolemy.domains.continuous.lib.PeriodicSampler">
+        <property name="samplePeriod" class="ptolemy.data.expr.Parameter" value="Ts"/>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[620, 420]"/>
+    </entity>
+    <entity name="SamplerY" class="ptolemy.domains.continuous.lib.PeriodicSampler">
+        <property name="samplePeriod" class="ptolemy.data.expr.Parameter" value="Ts"/>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[620, 470]"/>
+    </entity>
+    <entity name="SamplerTheta" class="ptolemy.domains.continuous.lib.PeriodicSampler">
+        <property name="samplePeriod" class="ptolemy.data.expr.Parameter" value="Ts"/>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[620, 520]"/>
+    </entity>
+    <entity name="SamplerV" class="ptolemy.domains.continuous.lib.PeriodicSampler">
+        <property name="samplePeriod" class="ptolemy.data.expr.Parameter" value="Ts"/>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[620, 570]"/>
+    </entity>
+    <entity name="HoldA" class="ptolemy.domains.continuous.lib.ZeroOrderHold">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[560, 300]"/>
+    </entity>
+    <entity name="HoldDelta" class="ptolemy.domains.continuous.lib.ZeroOrderHold">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[560, 350]"/>
+    </entity>
+    <relation name="sX" class="ptolemy.actor.TypedIORelation"/>
+    <relation name="sY" class="ptolemy.actor.TypedIORelation"/>
+    <relation name="sTheta" class="ptolemy.actor.TypedIORelation"/>
+    <relation name="sV" class="ptolemy.actor.TypedIORelation"/>
+
+    <entity name="StateTable" class="ptolemy.actor.lib.RecordAssembler">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[955.0, 515.0]">
+        </property>
+        <port name="t" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="x" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="y" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="theta" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="v" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="a" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="delta" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+    </entity>
+    <entity name="SampleTime" class="ptolemy.actor.lib.CurrentTime">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[865.0, 585.0]">
+        </property>
+    </entity>
+    <entity name="StateTableDisplay" class="ptolemy.actor.lib.gui.Display">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute">
+        </property>
+        <property name="_paneSize" class="ptolemy.actor.gui.SizeAttribute">
+        </property>
+        <property name="rowsDisplayed" class="ptolemy.data.expr.Parameter" value="28">
+        </property>
+        <property name="columnsDisplayed" class="ptolemy.data.expr.Parameter" value="110">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1110.0, 515.0]">
+        </property>
+    </entity>
+    <entity name="DriverTable" class="ptolemy.actor.lib.RecordAssembler">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[365.0, 520.0]">
+        </property>
+        <port name="t" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="modeCode" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="aCmd" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="deltaCmd" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+    </entity>
+    <entity name="DriverEventTime" class="ptolemy.actor.lib.CurrentTime">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[300.0, 570.0]">
+        </property>
+    </entity>
+    <entity name="DriverTableDisplay" class="ptolemy.actor.lib.gui.Display">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute">
+        </property>
+        <property name="_paneSize" class="ptolemy.actor.gui.SizeAttribute">
+        </property>
+        <property name="rowsDisplayed" class="ptolemy.data.expr.Parameter" value="12">
+        </property>
+        <property name="columnsDisplayed" class="ptolemy.data.expr.Parameter" value="85">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[515.0, 520.0]">
+        </property>
+    </entity>
+
+
+    <entity name="Motorista" class="ptolemy.domains.modal.modal.ModalModel">
+        <property name="_tableauFactory" class="ptolemy.vergil.modal.modal.ModalTableauFactory"/>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[330.0, 245.0]"/>
+
+        <port name="x" class="ptolemy.domains.modal.modal.ModalPort">
+            <property name="input"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true"/>
+        </port>
+        <port name="y" class="ptolemy.domains.modal.modal.ModalPort">
+            <property name="input"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true"/>
+        </port>
+        <port name="theta" class="ptolemy.domains.modal.modal.ModalPort">
+            <property name="input"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true"/>
+        </port>
+        <port name="v" class="ptolemy.domains.modal.modal.ModalPort">
+            <property name="input"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true"/>
+        </port>
+        <port name="aCmd" class="ptolemy.domains.modal.modal.ModalPort">
+            <property name="output"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true"/>
+        </port>
+        <port name="deltaCmd" class="ptolemy.domains.modal.modal.ModalPort">
+            <property name="output"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true"/>
+        </port>
+        <port name="modeCode" class="ptolemy.domains.modal.modal.ModalPort">
+            <property name="output"/>
+            <property name="_type" class="ptolemy.actor.TypeAttribute" value="int"/>
+            <property name="_showName" class="ptolemy.data.expr.SingletonParameter" value="true"/>
+        </port>
+
+        <entity name="_Controller" class="ptolemy.domains.modal.modal.ModalController">
+
+            <property name="_library" class="ptolemy.moml.LibraryAttribute">
+                <configure>
+                    <entity name="state library" class="ptolemy.kernel.CompositeEntity">
+                        <input source="ptolemy/configs/basicUtilities.xml"/>
+                        <entity name="state" class="ptolemy.domains.modal.kernel.State">
+                            <property name="_centerName" class="ptolemy.kernel.util.Attribute"/>
+                            <property name="_controllerFactory" class="ptolemy.vergil.modal.modal.HierarchicalStateControllerFactory"/>
+                        </entity>
+                    </entity>
+                </configure>
+            </property>
+            <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[900, 560]"/>
+            <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{450.0, 280.0}"/>
+
+            <port name="x" class="ptolemy.domains.modal.modal.RefinementPort">
+                <property name="input"/>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            </port>
+            <port name="y" class="ptolemy.domains.modal.modal.RefinementPort">
+                <property name="input"/>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            </port>
+            <port name="theta" class="ptolemy.domains.modal.modal.RefinementPort">
+                <property name="input"/>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            </port>
+            <port name="v" class="ptolemy.domains.modal.modal.RefinementPort">
+                <property name="input"/>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            </port>
+            <port name="aCmd" class="ptolemy.domains.modal.modal.RefinementPort">
+                <property name="input"/>
+                <property name="output"/>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            </port>
+            <port name="deltaCmd" class="ptolemy.domains.modal.modal.RefinementPort">
+                <property name="input"/>
+                <property name="output"/>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="double"/>
+            </port>
+            <port name="modeCode" class="ptolemy.domains.modal.modal.RefinementPort">
+                <property name="input"/>
+                <property name="output"/>
+                <property name="_type" class="ptolemy.actor.TypeAttribute" value="int"/>
+            </port>
+
+            <property name="Instructions" class="ptolemy.vergil.kernel.attributes.TextAttribute">
+                <property name="text" class="ptolemy.kernel.util.StringAttribute" value="Implemente aqui a EFSM do Motorista.&#xA;&#xA;Use os quatro estados de controle especificados na avaliação e a variável estendida trecho.&#xA;As entradas x, y, theta e v já estão conectadas ao test bench.&#xA;As saídas aCmd, deltaCmd e modeCode já estão conectadas à tabela de resultados."/>
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[260.0, 90.0]"/>
+            </property>
+
+            <property name="initialStateName" class="ptolemy.kernel.util.StringAttribute" value="Init"/>
+            <property name="aAccel" class="ptolemy.data.expr.Parameter" value="1.357783"/>
+            <property name="aBrake" class="ptolemy.data.expr.Parameter" value="-3.0"/>
+            <property name="vMax" class="ptolemy.data.expr.Parameter" value="27.7777778"/>
+            <property name="vCurveMax" class="ptolemy.data.expr.Parameter" value="16.6666667"/>
+            <property name="xTurn" class="ptolemy.data.expr.Parameter" value="320.0"/>
+            <property name="deltaTurn" class="ptolemy.data.expr.Parameter" value="0.03"/>
+            <property name="thetaTarget" class="ptolemy.data.expr.Parameter" value="PI/2"/>
+            <property name="trecho" class="ptolemy.data.expr.Parameter" value="1"/>
+            <entity name="Init" class="ptolemy.domains.modal.kernel.State">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[80, 90]"/>
+            </entity>
+            <entity name="Acelerando" class="ptolemy.domains.modal.kernel.State">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[250, 230]"/>
+            </entity>
+            <entity name="Cruzeiro" class="ptolemy.domains.modal.kernel.State">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[520, 90]"/>
+            </entity>
+            <entity name="FreandoCurva" class="ptolemy.domains.modal.kernel.State">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[780, 230]"/>
+            </entity>
+            <entity name="CurvaSegura" class="ptolemy.domains.modal.kernel.State">
+                <property name="_location" class="ptolemy.kernel.util.Location" value="[520, 400]"/>
+            </entity>
+            <relation name="t1_Init_Acelerando" class="ptolemy.domains.modal.kernel.Transition">
+                <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="true"/>
+                <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="aCmd = aAccel; deltaCmd = 0.0; modeCode = 1"/>
+                <property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="trecho = 1"/>
+            </relation>
+            <relation name="t2_Acelerando_Cruzeiro" class="ptolemy.domains.modal.kernel.Transition">
+                <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="v &gt;= vMax"/>
+                <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="aCmd = 0.0; deltaCmd = 0.0; modeCode = 2"/>
+            </relation>
+            <relation name="t3_Cruzeiro_FreandoCurva" class="ptolemy.domains.modal.kernel.Transition">
+                <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="trecho == 1 &amp;&amp; x &gt;= xTurn &amp;&amp; v &gt; vCurveMax"/>
+                <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="aCmd = aBrake; deltaCmd = deltaTurn; modeCode = 3"/>
+            </relation>
+            <relation name="t4_Cruzeiro_CurvaSegura" class="ptolemy.domains.modal.kernel.Transition">
+                <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="trecho == 1 &amp;&amp; x &gt;= xTurn &amp;&amp; v &lt;= vCurveMax"/>
+                <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="aCmd = 0.0; deltaCmd = deltaTurn; modeCode = 4"/>
+            </relation>
+            <relation name="t5_FreandoCurva_Acelerando" class="ptolemy.domains.modal.kernel.Transition">
+                <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="theta &gt;= thetaTarget"/>
+                <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="aCmd = aAccel; deltaCmd = 0.0; modeCode = 1"/>
+                <property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="trecho = 2"/>
+            </relation>
+            <relation name="t6_FreandoCurva_CurvaSegura" class="ptolemy.domains.modal.kernel.Transition">
+                <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="theta &lt; thetaTarget &amp;&amp; v &lt;= vCurveMax"/>
+                <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="aCmd = 0.0; deltaCmd = deltaTurn; modeCode = 4"/>
+            </relation>
+            <relation name="t7_CurvaSegura_Acelerando" class="ptolemy.domains.modal.kernel.Transition">
+                <property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="theta &gt;= thetaTarget"/>
+                <property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="aCmd = aAccel; deltaCmd = 0.0; modeCode = 1"/>
+                <property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="trecho = 2"/>
+            </relation>
+            <link port="Init.outgoingPort" relation="t1_Init_Acelerando"/>
+            <link port="Acelerando.incomingPort" relation="t1_Init_Acelerando"/>
+            <link port="Acelerando.outgoingPort" relation="t2_Acelerando_Cruzeiro"/>
+            <link port="Cruzeiro.incomingPort" relation="t2_Acelerando_Cruzeiro"/>
+            <link port="Cruzeiro.outgoingPort" relation="t3_Cruzeiro_FreandoCurva"/>
+            <link port="FreandoCurva.incomingPort" relation="t3_Cruzeiro_FreandoCurva"/>
+            <link port="Cruzeiro.outgoingPort" relation="t4_Cruzeiro_CurvaSegura"/>
+            <link port="CurvaSegura.incomingPort" relation="t4_Cruzeiro_CurvaSegura"/>
+            <link port="FreandoCurva.outgoingPort" relation="t5_FreandoCurva_Acelerando"/>
+            <link port="Acelerando.incomingPort" relation="t5_FreandoCurva_Acelerando"/>
+            <link port="FreandoCurva.outgoingPort" relation="t6_FreandoCurva_CurvaSegura"/>
+            <link port="CurvaSegura.incomingPort" relation="t6_FreandoCurva_CurvaSegura"/>
+            <link port="CurvaSegura.outgoingPort" relation="t7_CurvaSegura_Acelerando"/>
+            <link port="Acelerando.incomingPort" relation="t7_CurvaSegura_Acelerando"/>
+        </entity>
+
+        <relation name="xRelation" class="ptolemy.actor.TypedIORelation"/>
+        <relation name="yRelation" class="ptolemy.actor.TypedIORelation"/>
+        <relation name="thetaRelation" class="ptolemy.actor.TypedIORelation"/>
+        <relation name="vRelation" class="ptolemy.actor.TypedIORelation"/>
+        <relation name="aCmdRelation" class="ptolemy.actor.TypedIORelation"/>
+        <relation name="deltaCmdRelation" class="ptolemy.actor.TypedIORelation"/>
+        <relation name="modeCodeRelation" class="ptolemy.actor.TypedIORelation"/>
+
+        <link port="x" relation="xRelation"/>
+        <link port="_Controller.x" relation="xRelation"/>
+        <link port="y" relation="yRelation"/>
+        <link port="_Controller.y" relation="yRelation"/>
+        <link port="theta" relation="thetaRelation"/>
+        <link port="_Controller.theta" relation="thetaRelation"/>
+        <link port="v" relation="vRelation"/>
+        <link port="_Controller.v" relation="vRelation"/>
+        <link port="aCmd" relation="aCmdRelation"/>
+        <link port="_Controller.aCmd" relation="aCmdRelation"/>
+        <link port="deltaCmd" relation="deltaCmdRelation"/>
+        <link port="_Controller.deltaCmd" relation="deltaCmdRelation"/>
+        <link port="modeCode" relation="modeCodeRelation"/>
+        <link port="_Controller.modeCode" relation="modeCodeRelation"/>
+    </entity>
+    <entity name="Trajectory" class="ptolemy.actor.lib.gui.XYPlotter">
+        <property name="fillOnWrapup" class="ptolemy.data.expr.Parameter" value="false">
+        </property>
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute">
+        </property>
+        <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[1050.0, 250.0]">
+        </property>
+        <configure>
+<?plotml <!DOCTYPE plot PUBLIC "-//UC Berkeley//DTD PlotML 1//EN"
+"http://ptolemy.eecs.berkeley.edu/xml/dtd/PlotML_1.dtd">
+<plot>
+<title>Hybrid bicycle vehicle trajectory</title>
+<xLabel>x (m)</xLabel>
+<yLabel>y (m)</yLabel>
+<default connected="yes" marks="none"/>
+</plot>?>
+        </configure>
+    </entity>
+    <relation name="rXPlant" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex" value="{0.0, 0.0}">
+        </vertex>
+    </relation>
+    <relation name="rThetaPlant" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex" value="{0.0, 0.0}">
+        </vertex>
+    </relation>
+    <relation name="rVPlant" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex" value="{0.0, 0.0}">
+        </vertex>
+    </relation>
+    <relation name="rAPlant" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex" value="{0.0, 0.0}">
+        </vertex>
+    </relation>
+    <relation name="rDeltaPlant" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex" value="{0.0, 0.0}">
+        </vertex>
+    </relation>
+    <relation name="rModeCode" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex" value="{0.0, 0.0}">
+        </vertex>
+    </relation>
+    <relation name="rStateTime" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="rStateRecord" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="rDriverTime" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="rDriverRecord" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation2" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation3" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation4" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation5" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="rADriver" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="rDeltaDriver" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation6" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <link port="VehiclePlant.a" relation="relation"/>
+    <link port="VehiclePlant.delta" relation="relation2"/>
+    <link port="VehiclePlant.x" relation="relation3"/>
+    <link port="VehiclePlant.y" relation="relation6"/>
+    <link port="VehiclePlant.theta" relation="relation4"/>
+    <link port="VehiclePlant.v" relation="relation5"/>
+    <link port="StateTable.output" relation="rStateRecord"/>
+    <link port="StateTable.t" relation="rStateTime"/>
+    <link port="SampleTime.output" relation="rStateTime"/>
+    <link port="StateTableDisplay.input" relation="rStateRecord"/>
+    <link port="DriverTable.output" relation="rDriverRecord"/>
+    <link port="DriverTable.t" relation="rDriverTime"/>
+    <link port="DriverTable.modeCode" relation="rModeCode"/>
+    <link port="DriverTable.aCmd" relation="rADriver"/>
+    <link port="DriverTable.deltaCmd" relation="rDeltaDriver"/>
+    <link port="DriverEventTime.output" relation="rDriverTime"/>
+    <link port="DriverEventTime.trigger" relation="rModeCode"/>
+    <link port="DriverTableDisplay.input" relation="rDriverRecord"/>
+    <link port="Trajectory.inputX" relation="relation3"/>
+    <link port="Trajectory.inputY" relation="relation6"/>
+    <link port="SamplerX.input" relation="relation3"/>
+    <link port="SamplerY.input" relation="relation6"/>
+    <link port="SamplerTheta.input" relation="relation4"/>
+    <link port="SamplerV.input" relation="relation5"/>
+    <link port="SamplerX.output" relation="sX"/>
+    <link port="Motorista.x" relation="sX"/>
+    <link port="StateTable.x" relation="sX"/>
+    <link port="SampleTime.trigger" relation="sX"/>
+    <link port="SamplerY.output" relation="sY"/>
+    <link port="Motorista.y" relation="sY"/>
+    <link port="StateTable.y" relation="sY"/>
+    <link port="SamplerTheta.output" relation="sTheta"/>
+    <link port="Motorista.theta" relation="sTheta"/>
+    <link port="StateTable.theta" relation="sTheta"/>
+    <link port="SamplerV.output" relation="sV"/>
+    <link port="Motorista.v" relation="sV"/>
+    <link port="StateTable.v" relation="sV"/>
+    <link port="Motorista.aCmd" relation="rADriver"/>
+    <link port="HoldA.input" relation="rADriver"/>
+    <link port="Motorista.deltaCmd" relation="rDeltaDriver"/>
+    <link port="HoldDelta.input" relation="rDeltaDriver"/>
+    <link port="Motorista.modeCode" relation="rModeCode"/>
+    <link port="HoldA.output" relation="relation"/>
+    <link port="StateTable.a" relation="relation"/>
+    <link port="HoldDelta.output" relation="relation2"/>
+    <link port="StateTable.delta" relation="relation2"/>
+</entity>

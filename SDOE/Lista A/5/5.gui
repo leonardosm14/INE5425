@@ -1,0 +1,55 @@
+# Genesys Simulation Model
+# Simulator, Model and Simulation infos
+0   Simulator  "GenESyS - GENeric and Expansible SYstem Simulator" versionNumber=260705 
+0   ModelInfo  "Model 5" version="1.0" projectTitle="" description="5 categorias de processos, 4 CPUs, RAM 412KB" analystName="" 
+0   ModelSimulation "" traceLevel=7 numberOfReplications=10 replicationLength=20000.000000 warmUpTime=1000.000000 
+
+# Model Data Definitions
+131 EntityType "entitytype" 
+132 Attribute  "Entity.ArrivalTime" 
+133 Attribute  "Entity.Type" 
+140 Queue      "Fila" 
+141 Queue      "Fila_Memoria" orderRule=3 attributeName="memoria" 
+147 Attribute  "Entity.TotalWaitTime" 
+380 Attribute  "Entity.Allocation.Processador1" 
+381 Attribute  "Entity.Allocation.Processador2" 
+382 Attribute  "Entity.Allocation.Processador3" 
+383 Attribute  "Entity.Allocation.Processador4" 
+384 Attribute  "Entity.TotalValueAddedTime" 
+385 Attribute  "Entity.Allocation.RAM" 
+304 Attribute  "Entity.TotalOthersTime" 
+310 Attribute  "idxProcessador" 
+311 Attribute  "memoria" 
+312 Attribute  "servico" 
+313 Attribute  "prioridade" 
+314 Attribute  "categoria" 
+315 Attribute  "usuario" 
+320 Resource   "Processador1" 
+321 Resource   "Processador2" 
+322 Resource   "Processador3" 
+323 Resource   "Processador4" 
+324 Set        "Set_Processadores" member[0]="Processador1" member[1]="Processador2" member[2]="Processador3" member[3]="Processador4" members=4 type="Resource" 
+325 Resource   "RAM" capacity=412 
+340 Variable   "cntUserCPU" 
+341 Variable   "cntUserIO" 
+342 Variable   "cntOSCPU" 
+343 Variable   "cntOSIO" 
+344 Variable   "cntDaemon" 
+345 Variable   "cntUsuario" 
+346 Variable   "cntSO" 
+
+# Model Components
+129 Create     "Chegada_de_Programas" entityType="entitytype" nextId=350 timeBetweenCreations="EXPO(10)" 
+350 Assign     "Sorteia_Categoria" assignExpr[0]="TRUNC(UNIF(0,5))" nextId=351 assignDest[0]="categoria" 
+351 Decide     "Decide_Categoria" condition[0]="categoria == 0" condition[1]="categoria == 1" condition[2]="categoria == 2" condition[3]="categoria == 3" conditions=4 nextId[0]=352 nextId[1]=353 nextId[2]=354 nextId[3]=355 nextId[4]=356 nexts=5 
+352 Assign     "User_CPU_Bound" assignExpr[0]="MAX(0.001,LOGN(5,2))" assignExpr[1]="TRUNC(UNIF(10,51))" assignExpr[2]="TRUNC(UNIF(0,16))" assignExpr[3]="1" assignExpr[4]="cntUserCPU + 1" assignExpr[5]="cntUsuario + 1" assignments=6 nextId=336 assignDest[0]="servico" assignDest[1]="memoria" assignDest[2]="prioridade" assignDest[3]="usuario" assignDest[4]="cntUserCPU" assignDest[5]="cntUsuario" assignIsAttrib[4]=0 assignIsAttrib[5]=0 
+353 Assign     "User_IO_Bound" assignExpr[0]="MAX(0.001,LOGN(1,0.3))" assignExpr[1]="TRUNC(UNIF(10,51))" assignExpr[2]="TRUNC(UNIF(10,21))" assignExpr[3]="1" assignExpr[4]="cntUserIO + 1" assignExpr[5]="cntUsuario + 1" assignments=6 nextId=336 assignDest[0]="servico" assignDest[1]="memoria" assignDest[2]="prioridade" assignDest[3]="usuario" assignDest[4]="cntUserIO" assignDest[5]="cntUsuario" assignIsAttrib[4]=0 assignIsAttrib[5]=0 
+354 Assign     "OS_CPU_Bound" assignExpr[0]="MAX(0.001,LOGN(0.2,0.05))" assignExpr[1]="TRUNC(UNIF(5,21))" assignExpr[2]="TRUNC(UNIF(0,11)) - 10" assignExpr[3]="0" assignExpr[4]="cntOSCPU + 1" assignExpr[5]="cntSO + 1" assignments=6 nextId=336 assignDest[0]="servico" assignDest[1]="memoria" assignDest[2]="prioridade" assignDest[3]="usuario" assignDest[4]="cntOSCPU" assignDest[5]="cntSO" assignIsAttrib[4]=0 assignIsAttrib[5]=0 
+355 Assign     "OS_IO_Bound" assignExpr[0]="MAX(0.001,LOGN(0.1,0.05))" assignExpr[1]="TRUNC(UNIF(5,21))" assignExpr[2]="TRUNC(UNIF(0,11)) - 15" assignExpr[3]="0" assignExpr[4]="cntOSIO + 1" assignExpr[5]="cntSO + 1" assignments=6 nextId=336 assignDest[0]="servico" assignDest[1]="memoria" assignDest[2]="prioridade" assignDest[3]="usuario" assignDest[4]="cntOSIO" assignDest[5]="cntSO" assignIsAttrib[4]=0 assignIsAttrib[5]=0 
+356 Assign     "OS_Daemon" assignExpr[0]="UNIF(0.1,0.2)" assignExpr[1]="TRUNC(UNIF(5,21))" assignExpr[2]="TRUNC(UNIF(0,11)) - 20" assignExpr[3]="0" assignExpr[4]="cntDaemon + 1" assignExpr[5]="cntSO + 1" assignments=6 nextId=336 assignDest[0]="servico" assignDest[1]="memoria" assignDest[2]="prioridade" assignDest[3]="usuario" assignDest[4]="cntDaemon" assignDest[5]="cntSO" assignIsAttrib[4]=0 assignIsAttrib[5]=0 
+336 Seize      "Seize_RAM" queueable="Fila_Memoria" priorityExpression=" " nextId=153 requestQuantityExpression[0]="memoria" requestSeizable[0]="RAM" 
+153 Seize      "Seize_CPU" queueable="Fila" priorityExpression=" " nextId=154 requestSeizableType[0]=1 requestSelectionRule[0]=4 requestSaveAttribute[0]="idxProcessador" requestSeizable[0]="Set_Processadores" 
+154 Delay      "Delay" delayExpression="servico" nextId=156 
+156 Release    "Release_CPU" nextId=337 requestSeizableType[0]=1 requestSelectionRule[0]=2 requestSaveAttribute[0]="idxProcessador" requestSeizable[0]="Set_Processadores" 
+337 Release    "Release_RAM" nextId=157 requestQuantityExpression[0]="memoria" requestSeizable[0]="RAM" 
+157 Dispose    "Dispose_1" nexts=0 

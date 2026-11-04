@@ -1,0 +1,315 @@
+GenESyS - GENeric and Expansible SYstem Simulator
+LICENCE: Academic Mode. In academic mode this software has full functionality and executing training-size simulation models.  This software may be duplicated and used for educational purposes only; All changes and improvements must be submitted to the git repository https://github.com/rlcancian/Genesys-Simulator/ branch 'WorkInProgress' using pull requests. Any commercial application is a violation of the license agreement. Designed and developed by prof. Dr. Ing Rafael Luiz Cancian, 2019-2026. Contacts: mailto:rafael.cancian@ufsc.br  https://www.inf.ufsc.br/~rafael.cancian/
+LIMITS: Based on your licence and activation code, your simulator is running under the following limits: 100 components, 300 elements, 300 entities, 1 hosts, 1 threads.
+Analyst Name: 
+Project Title: 
+Number of Replications: 5
+Replication Length: 60,000000 second
+Replication/Report Base TimeUnit: second
+
+|  
+|  Begin of Report for replication 1 of 5
+|  |  |  |  name                                elems    min      max      average  variance stddev   varCoef  confInterconfLevel
+|  |  Statistics for Create:
+|  |  |  Chegada_de_Programas:
+|  |  |  |  Chegada_de_Programas.CountNumberOut 10.0     
+|  |  Statistics for Decide:
+|  |  |  Sorteio_Tipo:
+|  |  |  |  Sorteio_Tipo.CountNumberOut[0]..... 0.0      
+|  |  |  |  Sorteio_Tipo.CountNumberOut[1]..... 10.0     
+|  |  Statistics for Delay:
+|  |  |  Delay:
+|  |  |  |  Delay.DelayTime.................... 7.0      1,676131 18,25633 7,037499 29,56250 5,437141 0,772596 4,027890 0,950000 
+|  |  Statistics for Dispose:
+|  |  |  Dispose_1:
+|  |  |  |  Dispose_1.CountNumberIn............ 6.0      
+|  |  Statistics for Enter:
+|  |  |  Enter_1:
+|  |  |  |  Enter_1.CountNumberIn.............. 10.0     
+|  |  Statistics for EntityType:
+|  |  |  entitytype:
+|  |  |  |  entitytype.TimeInStations.......... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.TotalTimeInSystem....... 6.0      3,935820 28,70465 14,58404 113,1704 10,63816 0,729438 8,512302 0,950000 
+|  |  |  |  entitytype.TransferTime............ 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.WaitTime................ 7.0      1,676131 18,25633 7,037499 29,56250 5,437141 0,772596 4,027890 0,950000 
+|  |  |  |  entitytype.OthersTime.............. 6.0      0.0      55,13808 25,42819 394,5014 19,86206 0,781104 15,89295 0,950000 
+|  |  Statistics for Queue:
+|  |  |  Fila:
+|  |  |  |  Fila.NumberInQueue................. 11.0     0.0      4.0      1,338531 1,896200 1,377026 1,028759 0,813770 0,950000 
+|  |  |  |  Fila.TimeInQueue................... 4.0      6,212534 23,25707 14,11108 55,09528 7,422620 0,526014 7,274168 0,950000 
+|  |  Statistics for Resource:
+|  |  |  Processador:
+|  |  |  |  Processador.ProportionSeized....... 1.0      0,812249 0,812249 0,812249 nan      nan      nan      nan      0,950000 
+|  |  |  |  Processador.CapacityUtilization.... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TimeSeized............. 6.0      3,447857 18,25633 7,931060 28,76800 5,363582 0,676276 4,291759 0,950000 
+|  |  |  |  Processador.TimeFailed............. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TotalTimeSeized........ 47,586358
+|  |  |  |  Processador.TotalTimeFailed........ 0.0      
+|  |  |  |  Processador.Seizes................. 7.0      
+|  |  |  |  Processador.Releases............... 6.0      
+|  |  |  |  Processador.CostBusy............... 47,586358
+|  |  |  |  Processador.CostIdle............... 10,999581
+|  |  |  |  Processador.CostPerUse............. 7.0      
+|  |  Statistics for Route:
+|  |  |  Goto_Processamento:
+|  |  |  |  Goto_Processamento.CountNumberIn... 0.0      
+|  |  Statistics for Station:
+|  |  |  Estacao_Processador:
+|  |  |  |  Estacao_Processador.NumberInStation 10.0     1.0      10.0     5,500000 9,166667 3,027650 0,550482 1,876557 0,950000 
+|  |  |  |  Estacao_Processador.TimeInStation.. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  End of Report for replication 1 of 5
+|  
+|  Begin of Report for replication 2 of 5
+|  |  |  |  name                                elems    min      max      average  variance stddev   varCoef  confInterconfLevel
+|  |  Statistics for Create:
+|  |  |  Chegada_de_Programas:
+|  |  |  |  Chegada_de_Programas.CountNumberOut 9.0      
+|  |  Statistics for Decide:
+|  |  |  Sorteio_Tipo:
+|  |  |  |  Sorteio_Tipo.CountNumberOut[0]..... 0.0      
+|  |  |  |  Sorteio_Tipo.CountNumberOut[1]..... 9.0      
+|  |  Statistics for Delay:
+|  |  |  Delay:
+|  |  |  |  Delay.DelayTime.................... 8.0      1,098487 12,16477 6,462923 14,05197 3,748596 0,580016 2,597645 0,950000 
+|  |  Statistics for Dispose:
+|  |  |  Dispose_1:
+|  |  |  |  Dispose_1.CountNumberIn............ 7.0      
+|  |  Statistics for Enter:
+|  |  |  Enter_1:
+|  |  |  |  Enter_1.CountNumberIn.............. 9.0      
+|  |  Statistics for EntityType:
+|  |  |  entitytype:
+|  |  |  |  entitytype.TimeInStations.......... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.TotalTimeInSystem....... 7.0      7,119813 19,98281 13,44053 19,32590 4,396124 0,327080 3,256694 0,950000 
+|  |  |  |  entitytype.TransferTime............ 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.WaitTime................ 8.0      1,098487 12,16477 6,462923 14,05197 3,748596 0,580016 2,597645 0,950000 
+|  |  |  |  entitytype.OthersTime.............. 7.0      0.0      39,59571 20,43596 158,0696 12,57257 0,615218 9,313893 0,950000 
+|  |  Statistics for Queue:
+|  |  |  Fila:
+|  |  |  |  Fila.NumberInQueue................. 13.0     0.0      2.0      0,937751 0,664384 0,815098 0,869204 0,443092 0,950000 
+|  |  |  |  Fila.TimeInQueue................... 6.0      2,303865 16,60778 8,518836 24,53229 4,953008 0,581418 3,963232 0,950000 
+|  |  Statistics for Resource:
+|  |  |  Processador:
+|  |  |  |  Processador.ProportionSeized....... 1.0      0,788368 0,788368 0,788368 nan      nan      nan      nan      0,950000 
+|  |  |  |  Processador.CapacityUtilization.... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TimeSeized............. 7.0      1,098487 12,16477 6,138677 15,41270 3,925902 0,639535 2,908349 0,950000 
+|  |  |  |  Processador.TimeFailed............. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TotalTimeSeized........ 42,970742
+|  |  |  |  Processador.TotalTimeFailed........ 0.0      
+|  |  |  |  Processador.Seizes................. 8.0      
+|  |  |  |  Processador.Releases............... 7.0      
+|  |  |  |  Processador.CostBusy............... 42,970742
+|  |  |  |  Processador.CostIdle............... 10,052354
+|  |  |  |  Processador.CostPerUse............. 8.0      
+|  |  Statistics for Route:
+|  |  |  Goto_Processamento:
+|  |  |  |  Goto_Processamento.CountNumberIn... 0.0      
+|  |  Statistics for Station:
+|  |  |  Estacao_Processador:
+|  |  |  |  Estacao_Processador.NumberInStation 9.0      1.0      9.0      5.0      7,500000 2,738613 0,547723 1,789227 0,950000 
+|  |  |  |  Estacao_Processador.TimeInStation.. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  End of Report for replication 2 of 5
+|  
+|  Begin of Report for replication 3 of 5
+|  |  |  |  name                                elems    min      max      average  variance stddev   varCoef  confInterconfLevel
+|  |  Statistics for Create:
+|  |  |  Chegada_de_Programas:
+|  |  |  |  Chegada_de_Programas.CountNumberOut 8.0      
+|  |  Statistics for Decide:
+|  |  |  Sorteio_Tipo:
+|  |  |  |  Sorteio_Tipo.CountNumberOut[0]..... 0.0      
+|  |  |  |  Sorteio_Tipo.CountNumberOut[1]..... 8.0      
+|  |  Statistics for Delay:
+|  |  |  Delay:
+|  |  |  |  Delay.DelayTime.................... 7.0      1,667276 7,398460 4,593029 3,899735 1,974775 0,429950 1,462934 0,950000 
+|  |  Statistics for Dispose:
+|  |  |  Dispose_1:
+|  |  |  |  Dispose_1.CountNumberIn............ 6.0      
+|  |  Statistics for Enter:
+|  |  |  Enter_1:
+|  |  |  |  Enter_1.CountNumberIn.............. 8.0      
+|  |  Statistics for EntityType:
+|  |  |  entitytype:
+|  |  |  |  entitytype.TimeInStations.......... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.TotalTimeInSystem....... 6.0      2,416105 7,398460 5,053827 3,373154 1,836615 0,363411 1,469598 0,950000 
+|  |  |  |  entitytype.TransferTime............ 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.WaitTime................ 7.0      1,667276 7,398460 4,593029 3,899735 1,974775 0,429950 1,462934 0,950000 
+|  |  |  |  entitytype.OthersTime.............. 6.0      0.0      49,39816 27,18520 299,9817 17,31998 0,637110 13,85887 0,950000 
+|  |  Statistics for Queue:
+|  |  |  Fila:
+|  |  |  |  Fila.NumberInQueue................. 5.0      0.0      1.0      0,044093 0,042879 0,207073 4,696312 0,181508 0,950000 
+|  |  |  |  Fila.TimeInQueue................... 2.0      0,746084 1,841017 1,293551 0,599439 nan      nan      nan      0,950000 
+|  |  Statistics for Resource:
+|  |  |  Processador:
+|  |  |  |  Processador.ProportionSeized....... 1.0      0,472711 0,472711 0,472711 nan      nan      nan      nan      0,950000 
+|  |  |  |  Processador.CapacityUtilization.... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TimeSeized............. 6.0      1,667276 7,398460 4,622643 4,672315 2,161554 0,467601 1,729603 0,950000 
+|  |  |  |  Processador.TimeFailed............. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TotalTimeSeized........ 27,735860
+|  |  |  |  Processador.TotalTimeFailed........ 0.0      
+|  |  |  |  Processador.Seizes................. 7.0      
+|  |  |  |  Processador.Releases............... 6.0      
+|  |  |  |  Processador.CostBusy............... 27,735860
+|  |  |  |  Processador.CostIdle............... 29,010099
+|  |  |  |  Processador.CostPerUse............. 7.0      
+|  |  Statistics for Route:
+|  |  |  Goto_Processamento:
+|  |  |  |  Goto_Processamento.CountNumberIn... 0.0      
+|  |  Statistics for Station:
+|  |  |  Estacao_Processador:
+|  |  |  |  Estacao_Processador.NumberInStation 8.0      1.0      8.0      4,500000 6.0      2,449490 0,544331 1,697410 0,950000 
+|  |  |  |  Estacao_Processador.TimeInStation.. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  End of Report for replication 3 of 5
+|  
+|  Begin of Report for replication 4 of 5
+|  |  |  |  name                                elems    min      max      average  variance stddev   varCoef  confInterconfLevel
+|  |  Statistics for Create:
+|  |  |  Chegada_de_Programas:
+|  |  |  |  Chegada_de_Programas.CountNumberOut 6.0      
+|  |  Statistics for Decide:
+|  |  |  Sorteio_Tipo:
+|  |  |  |  Sorteio_Tipo.CountNumberOut[0]..... 0.0      
+|  |  |  |  Sorteio_Tipo.CountNumberOut[1]..... 6.0      
+|  |  Statistics for Delay:
+|  |  |  Delay:
+|  |  |  |  Delay.DelayTime.................... 5.0      4,730009 14,94074 8,832860 15,82999 3,978693 0,450442 3,487478 0,950000 
+|  |  Statistics for Dispose:
+|  |  |  Dispose_1:
+|  |  |  |  Dispose_1.CountNumberIn............ 4.0      
+|  |  Statistics for Enter:
+|  |  |  Enter_1:
+|  |  |  |  Enter_1.CountNumberIn.............. 6.0      
+|  |  Statistics for EntityType:
+|  |  |  entitytype:
+|  |  |  |  entitytype.TimeInStations.......... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.TotalTimeInSystem....... 4.0      9,217407 14,94074 11,62816 7,846862 2,801225 0,240900 2,745201 0,950000 
+|  |  |  |  entitytype.TransferTime............ 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.WaitTime................ 5.0      4,730009 14,94074 8,832860 15,82999 3,978693 0,450442 3,487478 0,950000 
+|  |  |  |  entitytype.OthersTime.............. 4.0      0.0      41,70967 19,18655 339,5967 18,42815 0,960472 18,05958 0,950000 
+|  |  Statistics for Queue:
+|  |  |  Fila:
+|  |  |  |  Fila.NumberInQueue................. 3.0      0.0      1.0      0,141396 0,123526 0,351463 2,485654 0,397717 0,950000 
+|  |  |  |  Fila.TimeInQueue................... 1.0      8,228949 8,228949 8,228949 nan      nan      nan      nan      0,950000 
+|  |  Statistics for Resource:
+|  |  |  Processador:
+|  |  |  |  Processador.ProportionSeized....... 1.0      0,657822 0,657822 0,657822 nan      nan      nan      nan      0,950000 
+|  |  |  |  Processador.CapacityUtilization.... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TimeSeized............. 4.0      4,730009 14,94074 9,570925 17,47506 4,180318 0,436773 4,096712 0,950000 
+|  |  |  |  Processador.TimeFailed............. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TotalTimeSeized........ 38,283701
+|  |  |  |  Processador.TotalTimeFailed........ 0.0      
+|  |  |  |  Processador.Seizes................. 5.0      
+|  |  |  |  Processador.Releases............... 4.0      
+|  |  |  |  Processador.CostBusy............... 38,283701
+|  |  |  |  Processador.CostIdle............... 17,098055
+|  |  |  |  Processador.CostPerUse............. 5.0      
+|  |  Statistics for Route:
+|  |  |  Goto_Processamento:
+|  |  |  |  Goto_Processamento.CountNumberIn... 0.0      
+|  |  Statistics for Station:
+|  |  |  Estacao_Processador:
+|  |  |  |  Estacao_Processador.NumberInStation 6.0      1.0      6.0      3,500000 3,500000 1,870829 0,534522 1,496975 0,950000 
+|  |  |  |  Estacao_Processador.TimeInStation.. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  End of Report for replication 4 of 5
+|  
+|  Begin of Report for replication 5 of 5
+|  |  |  |  name                                elems    min      max      average  variance stddev   varCoef  confInterconfLevel
+|  |  Statistics for Create:
+|  |  |  Chegada_de_Programas:
+|  |  |  |  Chegada_de_Programas.CountNumberOut 8.0      
+|  |  Statistics for Decide:
+|  |  |  Sorteio_Tipo:
+|  |  |  |  Sorteio_Tipo.CountNumberOut[0]..... 0.0      
+|  |  |  |  Sorteio_Tipo.CountNumberOut[1]..... 8.0      
+|  |  Statistics for Delay:
+|  |  |  Delay:
+|  |  |  |  Delay.DelayTime.................... 8.0      3,688807 13,29431 7,987312 10,99017 3,315143 0,415051 2,297277 0,950000 
+|  |  Statistics for Dispose:
+|  |  |  Dispose_1:
+|  |  |  |  Dispose_1.CountNumberIn............ 7.0      
+|  |  Statistics for Enter:
+|  |  |  Enter_1:
+|  |  |  |  Enter_1.CountNumberIn.............. 8.0      
+|  |  Statistics for EntityType:
+|  |  |  entitytype:
+|  |  |  |  entitytype.TimeInStations.......... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.TotalTimeInSystem....... 7.0      4,657582 22,89492 13,33854 35,74684 5,978867 0,448240 4,429206 0,950000 
+|  |  |  |  entitytype.TransferTime............ 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  entitytype.WaitTime................ 8.0      3,688807 13,29431 7,987312 10,99017 3,315143 0,415051 2,297277 0,950000 
+|  |  |  |  entitytype.OthersTime.............. 7.0      0.0      54,57420 27,13999 389,1239 19,72622 0,726832 14,61339 0,950000 
+|  |  Statistics for Queue:
+|  |  |  Fila:
+|  |  |  |  Fila.NumberInQueue................. 12.0     0.0      2.0      0,748713 0,392812 0,626747 0,837100 0,354616 0,950000 
+|  |  |  |  Fila.TimeInQueue................... 6.0      1,844494 10,80184 7,391268 12,60751 3,550706 0,480392 2,841157 0,950000 
+|  |  Statistics for Resource:
+|  |  |  Processador:
+|  |  |  |  Processador.ProportionSeized....... 1.0      0,903465 0,903465 0,903465 nan      nan      nan      nan      0,950000 
+|  |  |  |  Processador.CapacityUtilization.... 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TimeSeized............. 7.0      3,688807 13,29431 7,644834 11,72715 3,424493 0,447949 2,536900 0,950000 
+|  |  |  |  Processador.TimeFailed............. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  |  |  |  Processador.TotalTimeSeized........ 53,513837
+|  |  |  |  Processador.TotalTimeFailed........ 0.0      
+|  |  |  |  Processador.Seizes................. 8.0      
+|  |  |  |  Processador.Releases............... 7.0      
+|  |  |  |  Processador.CostBusy............... 53,513837
+|  |  |  |  Processador.CostIdle............... 5,717946 
+|  |  |  |  Processador.CostPerUse............. 8.0      
+|  |  Statistics for Route:
+|  |  |  Goto_Processamento:
+|  |  |  |  Goto_Processamento.CountNumberIn... 0.0      
+|  |  Statistics for Station:
+|  |  |  Estacao_Processador:
+|  |  |  |  Estacao_Processador.NumberInStation 8.0      1.0      8.0      4,500000 6.0      2,449490 0,544331 1,697410 0,950000 
+|  |  |  |  Estacao_Processador.TimeInStation.. 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      0,950000 
+|  End of Report for replication 5 of 5
+
+Begin of Report for Simulation (based on 5 replications)
+|  |  |  name                                elems    min      max      average  variance stddev   varCoef  confInterconfLevel
+|  Statistics for Create:
+|  |  Chegada_de_Programas:
+|  |  |  Chegada_de_Programas.CountNumberOut 5.0      6.0      10.0     8,200000 2,200000 1,483240 0,180883 1,300117 0,950000 
+|  Statistics for Decide:
+|  |  Sorteio_Tipo:
+|  |  |  Sorteio_Tipo.CountNumberOut[0]..... 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+|  |  |  Sorteio_Tipo.CountNumberOut[1]..... 5.0      6.0      10.0     8,200000 2,200000 1,483240 0,180883 1,300117 0,950000 
+|  Statistics for Delay:
+|  |  Delay:
+|  |  |  Delay.DelayTime.................... 5.0      4,593029 8,832860 6,982725 2,604009 1,613694 0,231098 1,414465 0,950000 
+|  Statistics for Dispose:
+|  |  Dispose_1:
+|  |  |  Dispose_1.CountNumberIn............ 5.0      4.0      7.0      6.0      1,500000 1,224745 0,204124 1,073536 0,950000 
+|  Statistics for Enter:
+|  |  Enter_1:
+|  |  |  Enter_1.CountNumberIn.............. 5.0      6.0      10.0     8,200000 2,200000 1,483240 0,180883 1,300117 0,950000 
+|  Statistics for EntityType:
+|  |  entitytype:
+|  |  |  entitytype.TimeInStations.......... 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+|  |  |  entitytype.TotalTimeInSystem....... 5.0      5,053827 14,58404 11,60902 14,54185 3,813378 0,328484 3,342573 0,950000 
+|  |  |  entitytype.TransferTime............ 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+|  |  |  entitytype.WaitTime................ 5.0      4,593029 8,832860 6,982725 2,604009 1,613694 0,231098 1,414465 0,950000 
+|  |  |  entitytype.OthersTime.............. 5.0      19,18655 27,18520 23,87518 14,45963 3,802582 0,159269 3,333110 0,950000 
+|  Statistics for Queue:
+|  |  Fila:
+|  |  |  Fila.NumberInQueue................. 5.0      0,044093 1,338531 0,642097 0,298027 0,545919 0,850212 0,478519 0,950000 
+|  |  |  Fila.TimeInQueue................... 5.0      1,293551 14,11108 7,908737 20,74307 4,554457 0,575877 3,992157 0,950000 
+|  Statistics for Resource:
+|  |  Processador:
+|  |  |  Processador.ProportionSeized....... 5.0      0,472711 0,903465 0,726923 0,027905 0,167049 0,229803 0,146425 0,950000 
+|  |  |  Processador.CapacityUtilization.... 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+|  |  |  Processador.TimeSeized............. 5.0      4,622643 9,570925 7,181628 3,530274 1,878902 0,261626 1,646931 0,950000 
+|  |  |  Processador.TimeFailed............. 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+|  |  |  Processador.TotalTimeSeized........ 5.0      27,73586 53,51383 42,01810 95,49828 9,772322 0,232574 8,565818 0,950000 
+|  |  |  Processador.TotalTimeFailed........ 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+|  |  |  Processador.Seizes................. 5.0      5.0      8.0      7.0      1,500000 1,224745 0,174964 1,073536 0,950000 
+|  |  |  Processador.Releases............... 5.0      4.0      7.0      6.0      1,500000 1,224745 0,204124 1,073536 0,950000 
+|  |  |  Processador.CostBusy............... 5.0      27,73586 53,51383 42,01810 95,49828 9,772322 0,232574 8,565818 0,950000 
+|  |  |  Processador.CostIdle............... 5.0      5,717946 29,01009 14,57560 81,60580 9,033593 0,619775 7,918294 0,950000 
+|  |  |  Processador.CostPerUse............. 5.0      5.0      8.0      7.0      1,500000 1,224745 0,174964 1,073536 0,950000 
+|  Statistics for Route:
+|  |  Goto_Processamento:
+|  |  |  Goto_Processamento.CountNumberIn... 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+|  Statistics for Station:
+|  |  Estacao_Processador:
+|  |  |  Estacao_Processador.NumberInStation 5.0      3,500000 5,500000 4,600000 0,550000 0,741620 0,161222 0,650058 0,950000 
+|  |  |  Estacao_Processador.TimeInStation.. 5.0      0.0      0.0      0.0      0.0      0.0      nan      0.0      0,950000 
+End of Report for Simulation

@@ -1,0 +1,45 @@
+# Genesys Simulation Model
+# Simulator, Model and Simulation infos
+0   Simulator  "GenESyS - GENeric and Expansible SYstem Simulator" versionNumber=260705 
+0   ModelInfo  "Model 4" version="1.0" projectTitle="" description="4 processadores + memoria RAM 412KB" analystName="" 
+0   ModelSimulation "" traceLevel=7 numberOfReplications=10 replicationLength=20000.000000 warmUpTime=1000.000000 
+
+# Model Data Definitions
+131 EntityType "entitytype" 
+132 Attribute  "Entity.ArrivalTime" 
+133 Attribute  "Entity.Type" 
+140 Queue      "Fila" 
+141 Queue      "Fila_Memoria" orderRule=3 attributeName="memoria" 
+147 Attribute  "Entity.TotalWaitTime" 
+380 Attribute  "Entity.Allocation.Processador1" 
+381 Attribute  "Entity.Allocation.Processador2" 
+382 Attribute  "Entity.Allocation.Processador3" 
+383 Attribute  "Entity.Allocation.Processador4" 
+384 Attribute  "Entity.TotalValueAddedTime" 
+385 Attribute  "Entity.Allocation.RAM" 
+304 Attribute  "Entity.TotalOthersTime" 
+305 Attribute  "Entity.ServiceTime" 
+306 Station    "Estacao_Processador" 
+310 Attribute  "idxProcessador" 
+311 Attribute  "memoria" 
+320 Resource   "Processador1" 
+321 Resource   "Processador2" 
+322 Resource   "Processador3" 
+323 Resource   "Processador4" 
+324 Set        "Set_Processadores" member[0]="Processador1" member[1]="Processador2" member[2]="Processador3" member[3]="Processador4" members=4 type="Resource" 
+325 Resource   "RAM" capacity=412 
+
+# Model Components
+129 Create     "Chegada_de_Programas" entityType="entitytype" nextId=335 timeBetweenCreations="EXPO(10)" 
+335 Assign     "Assign_Memoria" assignExpr[0]="TRUNC(TRIA(10,35,50))" nextId=330 assignDest[0]="memoria" 
+330 Decide     "Sorteio_Tipo" condition[0]="UNIF(0,1) < 0.5" conditions=1 nextId[0]=331 nextId[1]=333 nexts=2 
+331 Assign     "Assign_Rapido" assignExpr[0]="MAX(0,NORM(25,5))" nextId=332 assignDest[0]="Entity.ServiceTime" 
+332 Route      "Goto_Processamento" station="Estacao_Processador" nexts=0 
+333 Assign     "Assign_Normal" assignExpr[0]="MAX(0,NORM(8,4))" nextId=334 assignDest[0]="Entity.ServiceTime" 
+334 Enter      "Enter_1" station="Estacao_Processador" nextId=336 
+336 Seize      "Seize_RAM" queueable="Fila_Memoria" priorityExpression=" " nextId=153 requestQuantityExpression[0]="memoria" requestSeizable[0]="RAM" 
+153 Seize      "Seize_CPU" queueable="Fila" priorityExpression=" " nextId=154 requestSeizableType[0]=1 requestSelectionRule[0]=4 requestSaveAttribute[0]="idxProcessador" requestSeizable[0]="Set_Processadores" 
+154 Delay      "Delay" delayExpression="Entity.ServiceTime" nextId=156 
+156 Release    "Release_CPU" nextId=337 requestSeizableType[0]=1 requestSelectionRule[0]=2 requestSaveAttribute[0]="idxProcessador" requestSeizable[0]="Set_Processadores" 
+337 Release    "Release_RAM" nextId=157 requestQuantityExpression[0]="memoria" requestSeizable[0]="RAM" 
+157 Dispose    "Dispose_1" nexts=0 

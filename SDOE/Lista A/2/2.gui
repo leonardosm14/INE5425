@@ -1,0 +1,29 @@
+# Genesys Simulation Model
+# Simulator, Model and Simulation infos
+0   Simulator  "GenESyS - GENeric and Expansible SYstem Simulator" versionNumber=260705 
+0   ModelInfo  "Model 1" version="1.0" projectTitle="" description="" analystName="" 
+0   ModelSimulation "" traceLevel=7 numberOfReplications=5 
+
+# Model Data Definitions
+131 EntityType "entitytype" 
+132 Attribute  "Entity.ArrivalTime" 
+133 Attribute  "Entity.Type" 
+140 Queue      "Fila" 
+147 Attribute  "Entity.TotalWaitTime" 
+148 Resource   "Processador" resourceState=1 
+303 Attribute  "Entity.Allocation.Processador" 
+304 Attribute  "Entity.TotalOthersTime" 
+305 Attribute  "Entity.ServiceTime" 
+306 Station    "Estacao_Processador" 
+
+# Model Components
+129 Create     "Chegada_de_Programas" entityType="entitytype" nextId=310 timeBetweenCreations="EXPO(10)" 
+310 Decide     "Sorteio_Tipo" condition[0]="UNIF(0,1) < 0.5" conditions=1 nextId[0]=311 nextId[1]=313 nexts=2 
+311 Assign     "Assign_Rapido" assignExpr[0]="MAX(0,NORM(2,0.5))" nextId=312 assignDest[0]="Entity.ServiceTime" 
+312 Route      "Goto_Processamento" station="Estacao_Processador" nexts=0 
+313 Assign     "Assign_Normal" assignExpr[0]="MAX(0,NORM(8,4))" nextId=314 assignDest[0]="Entity.ServiceTime" 
+314 Enter      "Enter_1" station="Estacao_Processador" nextId=153 
+153 Seize      "Seize_1" queueable="Fila" priorityExpression=" " nextId=154 requestSeizable[0]="Processador" 
+154 Delay      "Delay" delayExpression="Entity.ServiceTime" nextId=156 
+156 Release    "Release_1" nextId=157 requestSeizable[0]="Processador" 
+157 Dispose    "Dispose_1" nexts=0 

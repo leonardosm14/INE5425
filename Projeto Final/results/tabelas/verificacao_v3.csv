@@ -1,0 +1,4 @@
+invariante,valor,limite,ok
+|u| <= Fmax em todas as amostras,50.0,60.000000001,True
+|x_s - alvo final| ao fim da simulacao [m],3.469446951953614e-18,0.0002,True
+numero de vistas = nmoves + 1,2.0,2.0,True

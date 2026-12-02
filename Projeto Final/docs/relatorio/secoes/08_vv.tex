@@ -1,0 +1,71 @@
+\section{Verificação, validação e credibilidade}\label{sec:vv}
+
+\subsection{Plano de VV\&C}
+
+A verificação responde se o modelo foi \emph{construído corretamente} (implementação $\leftrightarrow$ especificação); a validação, se é o \emph{modelo certo} para o propósito.
+Como não há gantry físico, a validação operacional é impossível (limitação declarada); adotam-se a validação do \emph{instrumento de medição} dos dados, a validação de \emph{critério em domínio de imagem}
+e a validade de face da dinâmica.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{1.1cm}p{5.6cm}p{6.2cm}p{1.6cm}@{}}\toprule
+ID & Teste & Critério de aceitação & Resultado\\\midrule
+V1 & Ptolemy $\times$ implementação independente, 6 configurações & $|\Delta t|<10^{-4}$~s e erro relativo de $e_{\max}<10^{-4}$ & passou\\
+V2 & Decaimento e frequência da vibração $\times$ autovalores discretos exatos & erro $<5\%$ & passou\\
+V3 & Invariantes (saturação, posição final, no.\ de vistas) & todos satisfeitos & passou\\
+V4 & Sensibilidade a $T_s$ & $T$ varia $<5\%$ para $T_s\le5$~ms & passou\\
+VAL1 & Estimador de disparidade com deslocamentos sintéticos & viés corrigido $<10\%$ & passou (Seção~\ref{sec:dados})\\
+VAL2 & Tolerância em domínio de imagem (PSNR) & PSNR monótono em $e$ & passou\\\bottomrule
+\end{tabular}
+\caption{Plano de verificação e validação.}\label{tab:vvplano}
+\end{table}
+
+\subsection{V1: equivalência com a implementação independente}
+
+A referência (\texttt{src/gantry\_ref.py}) discretiza a planta de forma exata (exponencial de matriz) e reimplementa o supervisor sem compartilhar código com o modelo do Ptolemy.
+As seis configurações cobrem sensor/espera fixa, serpentina/raster, degrau/rampa e ruído forte.
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{\input{../../results/tabelas/t_v1}}
+\caption{V1: Ptolemy II $\times$ referência independente (grade $3\times3$, 5 movimentos).}\label{tab:v1}
+\end{table}
+
+Os tempos coincidem até o erro de ponto flutuante ($\le 9\times10^{-16}$~s) e $e_{\max}$ difere em menos de $6\times10^{-7}$ (relativo), limite imposto pelo integrador RK45 com tolerância $10^{-6}$.
+O mesmo vale nas 48 execuções do fatorial: diferença máxima de $T$ igual a zero e de taxa de falha igual a zero. O teste pegou dois defeitos durante o desenvolvimento
+(arredondamento em comparações de tempo e ordem de avaliação de atribuições na trajetória raster), ambos corrigidos.
+
+\subsection{V2 e V3: dinâmica e invariantes}
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_v2}
+\caption{V2: modo lento da câmera medido no Ptolemy $\times$ autovalores da malha fechada discreta (ZOH, $T_s=5$~ms).}\label{tab:v2}
+\end{table}
+
+A comparação correta é com os autovalores do sistema \emph{discreto} (planta + retentor + PD amostrado): o erro é de $0{,}19\%$ no decaimento e $0{,}40\%$ na frequência.
+A aproximação contínua, que ignora a amostragem, erra $34\%$ e $8\%$, o que mostra que o atraso do ZOH é parte do modelo, não detalhe de implementação.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.7\linewidth]{verif_v2_decaimento.pdf}
+\caption{V2: erro da câmera medido no Ptolemy e envelope analítico.}\label{fig:v2}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_v3}
+\caption{V3: invariantes do modelo.}\label{tab:v3}
+\end{table}
+
+\subsection{V4: período de amostragem}
+
+\input{secoes/08a_v4}
+
+\subsection{Validação}
+
+\textbf{Instrumento de medição (VAL1).} O estimador de disparidade, testado com deslocamentos sintéticos conhecidos, subestimava em $\sim50\%$ os deslocamentos abaixo de $0{,}1$~px (Seção~\ref{sec:dados});
+a calibração por interpolação inversa levou o viés residual a valores desprezíveis. Sem ela, $\tau$ seria superestimada por um fator $\sim2$.
+\textbf{Critério de qualidade (VAL2).} O erro de posição $e$ foi reproduzido em imagens reais (interpolação entre vistas vizinhas), e o PSNR decai monotonicamente com $e$ (Tabela~\ref{tab:valimg}): a tolerância $\tau\approx0{,}04$ passo (que equivale a $\varepsilon=0{,}25$~px) corresponde a $\sim38$--$40$~dB,
+valor tipicamente associado a degradação pouco perceptível.
+\textbf{Validade de face.} Frequência da câmera $\approx11$~Hz e constante de tempo de $\sim80$~ms ($1/\sigma$, $\sigma\approx12$~s$^{-1}$) são plausíveis para uma câmera leve em haste; o tempo por vista ($0{,}3$--$1{,}0$~s nos casos do S1) é compatível com sistemas de gantry de bancada.
+
+\subsection{Credibilidade e limites}
+
+Verificação: \textbf{forte} (equivalência numérica com implementação independente, solução analítica e invariantes). Validação: \textbf{parcial}: o instrumento de medição e o critério são validados
+com dados reais, mas a mecânica do gantry é hipotética; por isso os resultados são comparativos (Seção~\ref{sec:encerramento}).

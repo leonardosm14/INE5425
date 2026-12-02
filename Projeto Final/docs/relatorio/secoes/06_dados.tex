@@ -1,0 +1,103 @@
+\section{Escolha de ferramentas, coleta e análise de dados}\label{sec:dados}
+
+\subsection{Escolha do ambiente de simulação}
+
+O estudo precisa de um ambiente que combine dinâmica contínua (planta de duas massas) com lógica sequencial amostrada (supervisor EFSM). Três opções foram consideradas (Cap.~5).
+O \textbf{Ptolemy II} trata esse caso de forma nativa (diretor \emph{Continuous} com \texttt{ModalModel}), é de domínio do autor (usado no MS2) e tem um editor gráfico (Vergil) que gera os diagramas do modelo;
+seu custo é alto por execução (JVM, da ordem de milissegundos de CPU por amostra de controle). O \textbf{OpenModelica} também modela contínuo com eventos (equações e \emph{when}) com custo médio,
+mas não foi explorado na disciplina. Uma implementação \textbf{Python/SciPy \emph{ad hoc}} tem custo baixo, mas exige implementar manualmente a integração e a máquina de estados e não produz diagrama.
+
+Foi escolhido o \textbf{Ptolemy II} como simulador do estudo: o sistema é um CPS híbrido, há reuso do padrão do MS2 e o editor
+gráfico produz diagramas que documentam o modelo. Como o Ptolemy é lento para varreduras densas, usou-se uma segunda implementação
+(Python, discretização exata) \emph{apenas depois} de provar, no capítulo~\ref{sec:vv}, que reproduz o Ptolemy.
+
+\subsection{Quais dados são necessários e de onde vêm}
+
+Os dados necessários são os que ligam erro de posição a erro de imagem: a \termo{disparidade} $d$ (px/passo de vista) de cenas reais.
+Foram usados dois light fields reais, preservados no caminho original e identificados por soma SHA-1
+(\texttt{data/raw/manifesto\_vistas.csv}):
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Bikes} (EPFL/JPEG Pleno; Lytro Illum~\cite{n101539}): grade $15\times15$, $625\times434$ px; vistas centrais $t,s\in[4,10]$ usadas;
+  \item \textbf{Greek}~\cite{n101539} (grade $9\times9$, $512\times512$ px, 10~bits): vistas centrais $t,s\in[2,6]$ usadas.
+\end{itemize}
+
+As vistas das bordas foram excluídas por vinhetamento. Os arquivos originais não foram alterados; as medições derivadas estão em
+\texttt{data/processed/}.
+
+\subsection{Procedimento de medição}
+
+Para cada par de vistas adjacentes (horizontais e verticais) convertidas para luminância, as imagens foram divididas em blocos de
+$64\times64$ px e a translação de cada bloco foi estimada por \termo{correlação de fase} (janela de Hann, pico da correlação com
+refinamento parabólico subpixel, busca em $\pm12$~px). Cada medição registra a disparidade e a altura do pico (confiança).
+
+\subsection{Qualidade e preparação}
+
+Blocos com pico de correlação $<0{,}20$ foram descartados (ver histograma: medições espúrias de até 11~px têm pico $<0{,}12$, enquanto
+medições boas têm pico mediano de $\sim$0,5). A Tabela~\ref{tab:qual} resume.
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_qualidade}
+\caption{Qualidade dos dados de disparidade (limiar de pico $0{,}20$).}\label{tab:qual}
+\end{table}
+
+\subsection{Validação e calibração do estimador (achado importante)}
+
+A medição foi \emph{validada contra verdade conhecida}: a vistas reais aplicou-se uma translação subpixel exata (por deslocamento de
+fase de Fourier) e o estimador foi comparado ao valor aplicado. O resultado (Tabela~\ref{tab:valest}, Figura~\ref{fig:valest}) mostra que o
+estimador \textbf{subestima em cerca de 50\% os deslocamentos abaixo de $\sim0{,}1$~px} (e em $\sim$40\% em 0,25~px), faixa em que
+caem quase todas as disparidades medidas. Sem essa validação, a tolerância seria superestimada por um fator $\sim$2. O viés é
+monotônico e estável entre cenas; foi \textbf{corrigido por interpolação inversa da curva de calibração}
+(\texttt{data/processed/calibracao\_estimador.csv}), com viés residual nulo por construção nos pontos da curva.
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_val_estimador}
+\caption{Estimador contra deslocamentos sintéticos conhecidos (Bikes; Greek é equivalente).}\label{tab:valest}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.5\linewidth]{validacao_estimador}
+\caption{Deslocamento estimado $\times$ aplicado: subestimação sub-pixel que motivou a calibração.}\label{fig:valest}
+\end{figure}
+
+\subsection{Análise exploratória}
+
+Após a calibração, os quantis de $|d|$ (Tabela~\ref{tab:tol}) mostram disparidades pequenas em ambas as cenas, como esperado de
+câmeras de micro-lentes (linha de base de fração de milímetro), com distribuição fortemente assimétrica à direita.
+Como o modelo precisa apenas de um valor de projeto para a tolerância (e não de uma entrada estocástica), \textbf{não foi feito ajuste de distribuições de probabilidade}:
+o enunciado o pede apenas \emph{quando pertinente}, e o parâmetro necessário é o quantil empírico alto ($p_{99}$), que independe de qualquer família ajustada.
+(Um ajuste exploratório de quatro famílias foi feito e é reproduzível em \texttt{src/03\_analise\_dados.py}; a lognormal teve o menor AIC, mas foi rejeitada pelo teste de Kolmogorov--Smirnov, o que reforça a escolha pelo quantil empírico.)
+
+\subsection{Do dado ao parâmetro do simulador}
+
+Um erro de posição $e$ (passos) produz desfoque de $e\,d_{\text{gantry}}$ pixels, em que a disparidade \emph{do gantry} é a medida escalada pela
+razão de linhas de base $M$ (hipótese, Tabela~\ref{tab:fatos}): $d_{\text{gantry}}=M\,d_{99}$. Exigindo desfoque $\le\varepsilon=0{,}25$~px,
+a tolerância é $\tau=\varepsilon/(M d_{99})$ passos, ou $\tau\,b$ em milímetros.
+
+\begin{table}[H]\centering
+\tabfit{\input{../../results/tabelas/t_tolerancia}}
+\caption{Disparidade medida e tolerância de posicionamento derivada ($M=25$, $\varepsilon=0{,}25$~px, $b=10$~mm).}\label{tab:tol}
+\end{table}
+
+O cenário mais exigente (Greek, $\tau=0{,}413$~mm) é adotado como \textbf{tolerância de qualidade do estudo}; o cenário Bikes ($\tau=0{,}623$~mm)
+fica como referência de cena menos exigente: a tolerância depende da cena (fator $\approx1{,}5$).
+
+\subsection{Validação do critério em domínio de imagem}
+
+O critério $\varepsilon$ foi verificado em imagens reais: um erro de posição uniforme em $[-e,e]$ passos equivale, sob interpolação linear entre vistas
+adjacentes, a $I_e=(1-\tfrac e2)V_j+\tfrac e2(V_{j-1}+V_{j+1})$. A Tabela~\ref{tab:valimg} (Figura~\ref{fig:psnr}) mostra a queda de PSNR em vistas reais.
+Para $e=\tau\approx0{,}04$--$0{,}06$ passo, o PSNR é de $\sim$37--40~dB (borramento praticamente imperceptível), compatível com o limiar de 0,25~px.
+\emph{Ressalva:} essa verificação usa vistas de câmera plenóptica (linha de base pequena) e a hipótese de linearidade; não substitui validação com imagens de gantry.
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_val_imagem}
+\caption{PSNR entre a vista nítida e a vista com erro de posição $e$.}\label{tab:valimg}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.5\linewidth]{validacao_psnr}
+\caption{PSNR $\times$ erro de posição em vistas reais.}\label{fig:psnr}
+\end{figure}
+
+\subsection{Parâmetros sem dados}
+
+Os parâmetros mecânicos (Tabela~\ref{tab:param}) \textbf{não} têm dados medidos; foram fixados por plausibilidade física (face validity) e declarados como limitação, sem análise de sensibilidade além dos dois controladores. Essa é a principal limitação do estudo e está refletida nas conclusões.

@@ -1,0 +1,92 @@
+\section{Análise dos resultados}\label{sec:resultados}
+
+Todos os intervalos são de 95\% (t de Student). Em todos os experimentos, a referência independente reproduziu os tempos do Ptolemy II sem diferença
+(Seção~\ref{sec:vv}), de modo que \emph{S1} e \emph{S2} (referência, 30 réplicas) e o fatorial (Ptolemy, 3 réplicas) medem o mesmo modelo.
+A tolerância de qualidade é $\tau=0{,}413$~mm (cena \emph{Greek}, Seção~\ref{sec:dados}).
+
+\subsection{S1: espera fixa}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{res_s1_espera_fixa.pdf}
+\caption{Fração de vistas fora da tolerância (esquerda) e tempo total (direita) em função da espera fixa $T_w$; barras: IC95\% (30 réplicas).}\label{fig:s1}
+\end{figure}
+
+O tempo cresce linearmente com $T_w$ (cerca de $2{,}5$~s por $0{,}1$~s de espera, isto é, 25 vistas $\times\,0{,}1$~s), e a fração de falha decresce
+com $T_w$ de forma monótona (Figura~\ref{fig:s1}; valores em \texttt{results/tabelas/res\_s1.csv}). Com o controlador suave, $T_w=0$ falha em 43,7\% das vistas e $T_w=0{,}05$~s já reduz a falha a 0,53\%;
+com o agressivo, é preciso $T_w=0{,}40$~s (0,13\% de falha), isto é, \textbf{8 vezes} a espera do suave. \textbf{H1 é confirmada.}
+
+\subsection{S2: espera por sensor}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{res_s2_sensor.pdf}
+\caption{Falha e tempo total em função do limiar do sensor (em múltiplos de $\tau$).}\label{fig:s2}
+\end{figure}
+
+O limiar é o parâmetro que troca tempo por qualidade (Figura~\ref{fig:s2}; \texttt{results/tabelas/res\_s2.csv}): com limiar $\ge\tau$ o sensor deixa de proteger (95\% de falha no agressivo com limiar $=\tau$),
+pois a câmera entra na faixa e ainda oscila para fora dela durante a exposição. Margem de $0{,}5\tau$ foi suficiente em ambos os controladores
+(falha 0\%), e $0{,}7\tau$ ainda toleravam $\le 6\%$ de falha.
+
+\subsection{Comparação com qualidade igualada}
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_comparacao}
+\caption{Menor espera fixa e menor tempo de sensor com falha $\le1\%$. $T_w^{\min}$ e tempos em s, falhas em \%, limiar em múltiplos de $\tau$, ganho em \% ($>0$: sensor mais rápido).}\label{tab:comp}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.62\linewidth]{res_pareto.pdf}
+\caption{Fronteira tempo $\times$ falha para espera fixa e sensor; os dois métodos ficam sobre praticamente a mesma curva.}\label{fig:pareto}
+\end{figure}
+
+\textbf{H2 é refutada.} Com a qualidade igualada ($\le1\%$ de falha), a espera por sensor não reduziu o tempo em $\ge20\%$: o ganho foi de $-0{,}6\%$ com o
+controlador suave (o sensor foi \emph{mais lento}) e de $+2{,}0\%$ com o agressivo (Tabela~\ref{tab:comp}). Uma espera fixa \emph{ajustada} já está sobre a fronteira de Pareto
+(Figura~\ref{fig:pareto}). O ganho do sensor, portanto, não é velocidade, e sim \textbf{robustez a não conhecer o tempo de assentamento}, como mostra o fatorial a seguir.
+
+\subsection{Fatorial $2^2$ no Ptolemy II}
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_celulas}
+\caption{Médias por célula do fatorial (B: 0 espera fixa, 1 sensor; C: 0 controlador suave, 1 agressivo; $T$ ref. = referência independente; 3 réplicas por célula).}\label{tab:celulas}
+\end{table}
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_efeitos_T}
+\caption{Efeitos sobre o tempo total $T$ (12 execuções; erro padrão puro com 8 gl).}\label{tab:efT}
+\end{table}
+
+\begin{table}[H]\centering\small
+\input{../../results/tabelas/t_efeitos_falha}
+\caption{Efeitos sobre a taxa de falha (diferença entre níveis, em pontos percentuais).}\label{tab:efF}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.55\linewidth]{res_interacao_BC.pdf}
+\caption{Interação entre estratégia de espera (B) e controlador (C) no tempo total (média e IC95\%).}\label{fig:interBC}
+\end{figure}
+
+\paragraph{Tempo.} O controlador (C) domina: o agressivo \emph{aumenta} $T$ em $5{,}81\pm0{,}13$~s ($+55\%$ sobre a média do suave, $10{,}6$~s) porque seu
+tempo de assentamento é maior (e, na espera fixa, exigiria 8 vezes mais espera, como visto em S1). O efeito principal da estratégia (B) é pequeno ($+0{,}80$~s) e vale pouco isoladamente,
+porque a interação B$\times$C é grande ($+3{,}63$~s): com o controlador suave, o sensor \emph{reduz} $T$ de $11{,}99$ para $9{,}15$~s (a espera fixa de $0{,}2$~s é folgada para ele);
+com o agressivo, o sensor \emph{aumenta} $T$ de $14{,}17$ para $18{,}60$~s, pois passa a esperar o que a espera fixa de $0{,}2$~s não esperava.
+
+\paragraph{Falhas.} A falha ocorre em uma única célula: \emph{espera fixa $\times$ controlador agressivo} ($58{,}7\%$ das vistas); nas demais, $0\%$. Por isso os efeitos de B, C e B$\times$C têm o mesmo módulo
+($29{,}3$~p.p.). A comparação de $T$ nessa célula é enganosa: os $14{,}17$~s da espera fixa são \emph{falsamente} baixos, pois a qualidade não foi atingida.
+Com qualidade igualada, a espera fixa precisaria de $T_w=0{,}40$~s e $T\approx19{,}1$~s (S1), isto é, o sensor ($18{,}6$~s) e a espera fixa bem ajustada empatam, como visto na comparação anterior.
+Assim, \textbf{a espera por sensor não é mais rápida, mas elimina o risco de configurar mal a espera}: trocar o controlador sem retunar a espera fixa faz a falha ir de $0$ a $59\%$.
+
+\subsection{Resumo das hipóteses e ameaças à validade}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}\toprule
+Hipótese & Evidência & Veredito\\\midrule
+H1 & $T_w$ mínimo $0{,}05$~s (suave) contra $0{,}40$~s (agressivo) para falha $\le1\%$ & confirmada\\
+H2 & ganho do sensor $-0{,}6\%$ e $+2{,}0\%$ (esperado $\ge20\%$) & \textbf{refutada}\\
+H3 & interação B$\times$C significativa em $T$ e em $F$; falha só na célula fixa/agressivo & confirmada (hipótese pós-exploratória)\\\bottomrule
+\end{tabular}
+\caption{Veredito das hipóteses.}\label{tab:hip}
+\end{table}
+
+\emph{Validade interna:} sementes comuns entre tratamentos reduzem a variância das comparações; a variância pura vem de 3 réplicas por célula (8 graus de liberdade), e os $p$-valores são indicativos
+(variância não constante entre células, Seção~\ref{sec:experimentos}).
+\emph{Validade externa:} parâmetros mecânicos assumidos, dois controladores e uma única grade; a conclusão \emph{qualitativa} (controlador domina, sensor traz robustez e não velocidade) depende da razão entre
+o tempo de assentamento e o de movimento, e deve ser rechecada com dados de um gantry real. Trajetória (raster), tipo de referência, amortecimento e escala da grade não foram investigados.

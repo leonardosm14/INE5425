@@ -1,0 +1,8 @@
+O projeto modelou um gantry de aquisição de light field como sistema ciberfísico híbrido (planta contínua de duas massas + supervisor EFSM amostrado) no Ptolemy II, verificou-o contra uma implementação independente
+(diferença de tempo nula, erro relativo de $e_{\max}$ abaixo de $6\times10^{-7}$ e erro de 0,2\% no modo lento) e usou dados reais de dois light fields para derivar a tolerância de posicionamento ($\tau=0{,}413$~mm).
+
+Respondendo às perguntas: \textbf{PQ1} a espera fixa mínima para $\le1\%$ de falha é de 0,05~s com o controlador suave e 0,40~s com o agressivo (8 vezes mais);
+\textbf{PQ2} a espera por sensor \emph{não} reduz o tempo de aquisição com qualidade igualada (ganho de $-0{,}6\%$ a $+2{,}0\%$), mas elimina a falha quando a espera fixa está mal ajustada ao controlador ($0\%$ contra $59\%$),
+com interação significativa entre estratégia e controlador; o controlador aumenta o tempo total em $55\%$ ao passar do suave para o agressivo.
+
+Em resumo, para o TCC: o tempo de captura de light fields por gantry é determinado principalmente pelo \emph{projeto do controle}; o sensor de vibração é um seguro contra desajuste da espera, não um acelerador.

@@ -1,0 +1,67 @@
+\section{Descrição e especificação do sistema de interesse}\label{sec:sistema}
+
+\subsection{Descrição, contexto e fronteira}
+
+O sistema de interesse é um \emph{gantry de aquisição de light field}: um estágio linear motorizado carrega uma câmera, montada por uma
+haste ou suporte \emph{flexível}, e a leva sequencialmente às $n_c\times n_r$ posições de uma grade, com passo $b$ entre vistas. Em cada
+posição ocorre a sequência: \emph{mover}, \emph{assentar} (esperar a vibração cessar), \emph{expor} e seguir para a próxima. O \termo{ambiente}
+inclui as perturbações mecânicas (vibração de piso, correntes de ar, folgas), a cena fotografada (que define a disparidade) e o operador.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small, >=Stealth,
+  blk/.style={draw, fill=blue!6, rounded corners=2pt, minimum width=2.8cm, minimum height=1.1cm, align=center},
+  ext/.style={draw, dashed, fill=gray!10, minimum width=3.0cm, minimum height=1.0cm, align=center}]
+  \node[blk] (sup) at (0,0) {Supervisor\\(EFSM discreta)};
+  \node[blk] (est) at (5.6,0) {Estágio\\(massa $m_s$)};
+  \node[blk] (cam) at (11.2,0) {Câmera flexível\\(massa $m_c$)};
+  \node[ext] (dist) at (8.4,2.9) {Perturbação $w$};
+  \node[ext] (cena) at (11.2,-3.3) {Cena (disparidade $d$)};
+  \draw[->] (sup) -- node[above]{$u$ (força)} (est);
+  \draw[->] (est) -- node[above, font=\scriptsize, align=center]{mola e\\amortecedor} (cam);
+  \draw[->] (est.south) -- ++(0,-1.2) -| node[pos=.25, below]{$x_s,\,v_s$} (sup.south);
+  \draw[->] (cam.north) -- ++(0,1.0) -| node[pos=.25, above]{$x_c$ (sensor de vibração)} (sup.north);
+  \draw[->] (dist) -| (cam.north east);
+  \draw[->] (cena) -- node[right]{define a tolerância $\tau$} (cam);
+  \node[draw, dotted, fit=(sup)(est)(cam), inner sep=5mm, label={[font=\footnotesize]below:fronteira do sistema}] {};
+\end{tikzpicture}
+\caption{Fronteira, componentes e interfaces do sistema.}
+\end{figure}
+
+\subsection{Componentes e comportamentos relevantes}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \termo{Estágio}: massa $m_s$ sob força de atuação $u$ (limitada a $\pm F_{\max}$), atrito viscoso $c_s$ e acoplamento com a câmera.
+  \item \termo{Câmera flexível}: massa $m_c$ ligada ao estágio por mola $k$ e amortecedor $c_k$ (pouco amortecida, $\zeta\ll1$): após cada
+        movimento, oscila na frequência $\approx\sqrt{k/m_c}$ com decaimento lento. É a causa de ser preciso \emph{assentar}.
+  \item \termo{Supervisor}: controlador digital com período $T_s$: laço PD sobre o estágio, gerador de referência (com limite de
+        velocidade opcional) e a lógica sequencial mover--assentar--expor.
+  \item \termo{Sensor de vibração} (opcional): mede a posição relativa da câmera ao alvo, permitindo a espera \emph{por sensor}.
+  \item \termo{Cena}: fornece a disparidade $d$ (px/passo) que converte erro de posição em erro de imagem.
+\end{itemize}
+
+\subsection{Condições operacionais e informações necessárias}
+
+Condições: varredura completa de uma grade (típico $15\times15$ como nos light fields CTC do JPEG Pleno); passo $b=10$~mm;
+perturbação branca pequena. Informações necessárias: (i) parâmetros mecânicos ($m_s,m_c,k,\zeta,c_s,F_{\max}$); (ii) desempenho do sensor;
+(iii) disparidade da cena e razão entre a linha de base do gantry e a da câmera plenóptica de origem dos dados; (iv) limiar de qualidade
+$\varepsilon$ (borramento tolerado, em px).
+
+\subsection{Fatos, hipóteses, simplificações e desconhecidos}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{|p{3.1cm}|p{12.0cm}|}\hline
+Classe & Itens\\\hline
+\textbf{Fatos} (medidos ou conhecidos) & Disparidade medida em Bikes e Greek (Seção~\ref{sec:dados}); viés do estimador medido contra deslocamentos conhecidos; dinâmica de massa--mola--amortecedor é lei física padrão;
+  \emph{Bikes} é light field da Lytro Illum (grade $15\times15$, $625\times434$) do conjunto de teste do JPEG Pleno.\\ \hline
+\textbf{Hipóteses} (assumidas, justificadas) & Massas, rigidez e amortecimento típicos de uma montagem de câmera leve sobre estágio linear (faixa de $\sim$11~Hz); $\zeta=0{,}02$; $F_{\max}=60$~N;
+  razão de linha de base gantry$/$plenóptica $M=25$ (passo 10~mm contra $\sim$0,4~mm entre vistas de uma Illum); limiar de qualidade $\varepsilon=0{,}25$~px;
+  perturbação como ruído branco de força, desvio 0,08~N, amostrado em $T_s$.\\ \hline
+\textbf{Simplificações} & Um eixo equivalente (os dois eixos movem-se em paralelo e a dinâmica é linear e simétrica); sem atrito de Coulomb, folga ou flexão de ordem superior; sensor ideal (sem ruído/atraso);
+  exposição instantânea após a espera; cena estática.\\ \hline
+\textbf{Desconhecidos} & Parâmetros mecânicos de um gantry específico; ruído real do sensor; espectro real de perturbação do ambiente; relação entre $\varepsilon$ e a perda de eficiência de codificação (será objeto do TCC).\\\hline
+\end{tabular}
+\caption{Classificação das informações do estudo.}\label{tab:fatos}
+\end{table}
+
+\textbf{Consequência metodológica.} Como os parâmetros mecânicos são hipóteses, os resultados são lidos \emph{comparativamente} (qual estratégia/controlador é
+melhor e por quanto, sob as mesmas hipóteses), e a Seção~\ref{sec:resultados} inclui sensibilidade; \textbf{não} se apresentam tempos absolutos como previsão de um gantry real.

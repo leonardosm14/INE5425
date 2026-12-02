@@ -1,0 +1,36 @@
+\section{Planejamento dos experimentos}\label{sec:experimentos}
+
+\subsection{Natureza do experimento}
+
+Os experimentos são \emph{terminantes}: cada corrida termina quando a última vista é exposta (estado \texttt{Fim}), portanto não há \emph{warm-up}
+nem estado estacionário a estimar. O horizonte é definido pelo modelo: grade $5\times5$ (24 movimentos). A grade reduzida é uma escolha de custo
+computacional (risco R1); como o tempo total é a soma de contribuições por movimento, espera-se escala aproximadamente linear no número de movimentos
+(\textbf{não testada} em grades maiores, o que é uma limitação). Em todos os experimentos usa-se a configuração-base: trajetória em serpentina e referência suavizada
+($v_{\text{ref}}=0{,}15$~m/s); a trajetória em raster e a referência em degrau existem no modelo, mas estão fora do escopo desta investigação.
+
+\subsection{Ligação entre perguntas, respostas e experimentos}
+
+Cada pergunta de investigação tem um experimento associado:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{PQ1} (espera fixa mínima): \textbf{S1}, com $T_w\in\{0;\,0{,}05;\,\dots;\,0{,}6\}$~s para os dois controladores; mede $F(T_w)$ e $T(T_w)$; referência verificada, 30 réplicas.
+  \item \textbf{PQ2} (sensor $\times$ espera fixa e dependência do controlador): \textbf{S2}, com limiar do sensor em $\{1;\,0{,}85;\,\dots;\,0{,}25\}\tau$ para os dois controladores,
+        que compara os métodos com qualidade igualada ($F\le1\%$) (referência verificada, 30 réplicas); e um \textbf{fatorial $2^2$} (estratégia $\times$ controlador, $r=3$, 12 corridas)
+        \textbf{executado no Ptolemy II}, para testar a interação (H3).
+\end{itemize}
+
+\subsection{Fatores, níveis, métricas e procedimento}
+
+O fatorial $2^2$ usa dois fatores, cada um em dois níveis ($-1$ / $+1$):
+\textbf{B} (estratégia de espera): fixa com $T_w=0{,}2$~s / por sensor com limiar $0{,}5\tau$;
+\textbf{C} (controlador do estágio): suave, $K_p=5000$ e $K_d=80$ / agressivo, $K_p=10000$ e $K_d=100$.
+
+\textbf{Métricas:} $T$ (tempo total, s) e $F$ (fração de vistas com $e_{\max}>\tau$, $\tau=0{,}413$~mm). \textbf{Réplicas e sementes:} a única fonte de
+aleatoriedade é a sequência de perturbação, determinada pela semente $s\in\{1,2,3\}$ (fatorial) ou $s\in\{1,\dots,30\}$ (varreduras); sementes iguais
+são usadas em todos os tratamentos (números aleatórios comuns), o que reduz a variância das comparações. \textbf{Rastreabilidade:}
+cada corrida grava os parâmetros e a semente no CSV de resultados (\texttt{results/dados/}).
+\emph{Nota:} as corridas do fatorial foram executadas como um fatorial $2^4$ mais amplo (incluindo trajetória e tipo de referência) e o relatório analisa a fatia $2^2$ na configuração-base; os dados completos estão em \texttt{results/dados/fatorial\_ptolemy.csv}.
+
+\textbf{Análise estatística:} intervalos de confiança $t$ de 95\% por tratamento nas varreduras; no fatorial, estimação de efeitos por contrastes
+com erro padrão $\hat\sigma\,\sqrt{4/N}$, em que $\hat\sigma^2$ é a variância \emph{pura} entre réplicas ($4(r-1)=8$ graus de liberdade), e teste $t$ de cada
+efeito principal e da interação. \textbf{Cuidado de interpretação:} como $T$ e $F$ têm variância não constante entre tratamentos (a variância
+é muito menor em $F=0$ ou $F=1$), os $p$-valores da análise de $F$ são indicativos e as conclusões se apoiam também nas médias por célula.

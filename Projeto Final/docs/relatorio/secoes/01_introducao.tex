@@ -1,0 +1,46 @@
+\section{Introdução}\label{sec:intro}
+
+\subsection{Contexto: mídia plenóptica e aquisição}
+
+Um \termo{light field} (campo de luz) descreve a luz que atravessa o espaço não apenas por sua posição, mas também por sua
+direção, o que permite refocalização, mudança de ponto de vista e estimação de profundidade \emph{a posteriori}. Na prática,
+um light field é amostrado como um conjunto de vistas $(t,s)$ de uma mesma cena em uma grade angular, cada vista com
+$(v,u)$ pixels. Há duas famílias de aquisição: (i) câmeras plenópticas com micro-lentes (por exemplo, a Lytro Illum, que
+originou o light field \emph{Bikes} usado neste trabalho~\cite{n101539}), cuja linha de base entre vistas é muito pequena; e (ii) câmeras
+únicas ou matrizes de câmeras deslocadas mecanicamente por um \emph{gantry}, de linha de base grande e grade
+configurável.
+
+O autor desenvolve um Trabalho de Conclusão de Curso (TCC) sobre \emph{codificação} de light fields (padrão JPEG Pleno,
+transformada 4D e árvore hexadeca-ária). Um codificador desse tipo explora a redundância \emph{entre} vistas; portanto, a
+qualidade da aquisição (posições angulares exatas e ausência de borramento) afeta diretamente aquilo que será codificado.
+Este projeto estuda o elo anterior da cadeia: a \emph{aquisição por gantry}.
+
+\subsection{Por que simular}
+
+Um gantry real exige hardware caro, e cada experimento (uma grade completa de dezenas ou centenas de vistas) leva minutos
+a horas. Testar controladores e protocolos de espera em hardware é lento e arriscado para o equipamento (excitações de
+ressonância); a simulação permite varrer controladores, estratégias e cenários de cena em minutos, com réplicas
+estatísticas e sem risco. Este é o caso típico do livro-texto da disciplina de uso de modelos quando a experimentação
+direta é \emph{lenta, cara e arriscada} (Cap.~1).
+
+\subsection{Organização do documento}
+
+O relatório segue a metodologia do livro e os itens do enunciado do projeto final; a Tabela~\ref{tab:mapa} relaciona cada
+exigência ao capítulo do documento e ao artefato correspondente do repositório.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{5.6cm}p{2.6cm}p{6.6cm}@{}}\toprule
+Exigência (livro/enunciado) & Seção & Artefato\\\midrule
+Fundamentação científica (Cap.~2) & \ref{sec:problema} & hipóteses, perguntas, critérios de sucesso\\
+Gerenciamento (Cap.~3) & \ref{sec:gerenciamento} & termo de abertura, EAP, riscos, decisões\\
+Especificação do sistema (Cap.~3) & \ref{sec:sistema} & fronteira, componentes, fatos $\times$ hipóteses\\
+Modelo conceitual (Cap.~4) & \ref{sec:conceitual} & variáveis, equações, EFSM\\
+Ferramentas, dados (Cap.~5--6) & \ref{sec:dados} & \texttt{data/}, \texttt{src/01\_}--\texttt{03\_}\\
+Modelo computacional (Cap.~7--12) & \ref{sec:computacional} & \texttt{model/ptolemy/*.xml}, \texttt{src/gen\_gantry.py}\\
+Verificação e validação (Cap.~13) & \ref{sec:vv} & \texttt{src/02\_}, \texttt{src/04\_}, tabelas de V\&V\\
+Experimentação (Cap.~14) & \ref{sec:experimentos} & \texttt{src/05\_experimentos.py}, \texttt{results/dados/}\\
+Análise dos resultados (Cap.~15) & \ref{sec:resultados} & \texttt{src/06\_analise\_resultados.py}\\
+Encerramento (Cap.~16) & \ref{sec:encerramento} & lições, pendências, rastreabilidade\\\bottomrule
+\end{tabular}
+\caption{Mapa entre as exigências do enunciado e este documento.}\label{tab:mapa}
+\end{table}

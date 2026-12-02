@@ -1,0 +1,29 @@
+\begin{titlepage}
+\centering
+{\large Universidade Federal de Santa Catarina\\
+Departamento de Informática e Estatística --- INE5425 Modelagem e Simulação\par}
+\vspace{3cm}
+{\LARGE\bfseries Aquisição de Light Fields por Câmera em Estágio Robotizado:\\[4pt]
+Tempo de Captura, Vibração e Tolerância de Posicionamento\par}
+\vspace{0.8cm}
+{\large Projeto Técnico-Científico de Modelagem e Simulação de Sistemas\\
+Relatório Técnico-Científico Final\par}
+\vspace{2.5cm}
+{\large Leonardo Marques\par}
+\vspace{0.5cm}
+{\large \today\par}
+\vfill
+\begin{minipage}{0.88\linewidth}
+\small
+\textbf{Resumo.} Light fields (mídia plenóptica) adquiridos por uma câmera deslocada em grade por um estágio
+robotizado dependem de que a câmera esteja \emph{parada e sem vibração} no instante de cada exposição: um erro de
+posição de fração de pixel de disparidade compromete a consistência angular que codificadores de light field
+exploram. Este projeto formula e investiga, por simulação, o compromisso entre o \emph{tempo total de aquisição} e a
+\emph{fração de vistas fora de tolerância}. O sistema é modelado como um sistema ciberfísico híbrido no
+Ptolemy~II: planta contínua de duas massas (estágio e câmera flexível) e supervisor discreto em forma de
+máquina de estados finitos estendida (EFSM). A tolerância de posicionamento é derivada de medições de disparidade em light
+fields reais (Bikes e Greek), com um estimador validado e calibrado contra deslocamentos sintéticos conhecidos. O modelo
+foi verificado contra uma implementação independente (diferença de tempo nula e de vibração $<10^{-6}$ em termos relativos) e
+explorado com experimentos fatoriais replicados. Resultado principal: a espera por sensor não reduz o tempo com qualidade igualada (ganho de $-0{,}6\%$ a $+2{,}0\%$), mas evita falhas quando a espera fixa é mal ajustada; o controlador domina o tempo total. Limitações (parâmetros mecânicos hipotéticos) estão nos capítulos finais.
+\end{minipage}
+\end{titlepage}

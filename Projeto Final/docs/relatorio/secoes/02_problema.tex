@@ -1,0 +1,64 @@
+\section{Fundamentação científica e formulação do problema}\label{sec:problema}
+
+\subsection{Problema técnico-científico}
+
+Em um gantry, a câmera é movida de uma posição da grade para a seguinte, precisa \emph{parar}, esperar que a vibração
+da montagem se extinga e só então expor a vista. Esperar pouco produz vistas borradas ou deslocadas (fora da
+tolerância); esperar muito alonga a aquisição. O problema é:
+
+\begin{quote}
+\emph{Como escolher a estratégia de espera e o controlador do estágio de modo a minimizar o
+tempo total de aquisição de um light field, garantindo que (quase) todas as vistas sejam expostas dentro da
+tolerância de posicionamento exigida pela cena?}
+\end{quote}
+
+A tolerância não é arbitrária: um erro de posição $e$ (em passos de vista) desloca o conteúdo da imagem em $e\,d$
+pixels, onde $d$ é a disparidade (px/passo). Cenas com maior disparidade exigem posicionamento mais preciso.
+
+\subsection{Perguntas de investigação}
+
+\begin{description}[leftmargin=2.2em, style=nextline]
+  \item[PQ1] Qual é a espera fixa mínima $T_w$ que mantém a fração de vistas fora de tolerância $\le 1\%$, e como ela depende do
+        controlador do estágio?
+  \item[PQ2] Uma espera \emph{por sensor} (aguardar até a câmera estar dentro de um limiar de vibração) reduz o tempo total de
+        aquisição em relação à espera fixa, \emph{à mesma qualidade}? A resposta depende do controlador do estágio?
+\end{description}
+
+\subsection{Objetivos}
+
+\textbf{Objetivo geral:} construir e avaliar um modelo de simulação do gantry de aquisição de light fields que sirva de
+instrumento de decisão sobre a estratégia de espera e o controlador.
+
+\textbf{Objetivos específicos:} (O1) medir, em light fields reais, a disparidade e derivar a tolerância de posicionamento;
+(O2) modelar o sistema como CPS híbrido no Ptolemy~II; (O3) verificar o modelo contra implementação independente e validar o
+estimador de dados; (O4) planejar e executar experimentos com réplicas e análise estatística (varreduras e fatorial $2^2$); (O5) documentar limitações,
+decisões e lições, com rastreabilidade e reprodutibilidade.
+
+\subsection{Hipóteses}
+
+\begin{description}[leftmargin=2.2em, style=nextline]
+  \item[H1] A fração de vistas fora de tolerância decresce monotonicamente com $T_w$, e o $T_w$ mínimo para $\le 1\%$ é pelo menos
+        duas vezes maior com um controlador agressivo (pouco amortecido) do que com um suave.
+  \item[H2] A espera por sensor reduz o tempo total em $\ge 20\%$ em relação à espera fixa, com fração de falhas $\le 1\%$ em ambos.
+  \item[H3] O desempenho relativo das duas estratégias de espera depende do controlador (interação entre estratégia e controlador): uma espera fixa
+        ajustada a um controlador falha quando o controlador é trocado, e a espera por sensor não.
+\end{description}
+
+H1 e H2 foram formuladas antes dos experimentos. \textbf{H3 foi acrescentada na revisão de escopo}, após a análise exploratória das varreduras S1 e S2 (que já indicavam a dependência do controlador); por isso seu teste com o fatorial é confirmatório apenas em parte.
+
+\subsection{Resultados esperados e critérios de sucesso}
+
+Espera-se: uma curva de compromisso tempo $\times$ qualidade por estratégia; uma tabela de efeitos de estratégia e controlador com intervalos
+de confiança; e uma recomendação de configuração. \textbf{Critérios de sucesso do projeto:}
+(CS1) modelo no Ptolemy II reproduz a implementação independente (diferença relativa de vibração $<10^{-4}$ e tempos
+idênticos);
+(CS2) o estimador de disparidade tem erro caracterizado e corrigido, com viés residual $<10\%$ na faixa de interesse;
+(CS3) cada pergunta PQ1--PQ2 é respondida com réplicas e intervalos de confiança de 95\%; (CS4) todas as limitações e
+hipóteses de modelagem estão explicitadas; (CS5) o estudo é reproduzível a partir do repositório.
+
+\subsection{Justificativa e método}
+
+O estudo é uma investigação \emph{in silico} no ciclo hipotético-dedutivo (Cap.~2): hipóteses falsificáveis, modelo como
+instrumento, experimentos controlados e análise estatística. A justificativa técnica é a expressa na
+Seção~\ref{sec:intro}; a justificativa científica é que o compromisso espera $\times$ qualidade depende de forma
+quantitativa de dados da cena (disparidade) e da dinâmica mecânica, e é mal conhecido para gantries de linha de base grande.

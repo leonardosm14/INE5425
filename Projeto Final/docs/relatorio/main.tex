@@ -1,0 +1,59 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,automata,shapes.geometric}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black}
+
+% ---------------------------------------------------------------- macros (padrão do P1)
+\newcommand{\termo}[1]{\textbf{#1}}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=small, labelfont=bf}
+\newcommand{\tabfit}[1]{\begingroup\small\setlength{\tabcolsep}{3.5pt}\centering #1\par\endgroup}
+\newcommand{\dd}[1]{\,\mathrm{d}#1}
+\graphicspath{{../../results/figuras/}{figuras/}}
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, frame=single, columns=fullflexible, keepspaces=true}
+
+
+\begin{document}
+
+\input{secoes/00_capa}
+\tableofcontents
+\clearpage
+
+\input{secoes/01_introducao}
+\input{secoes/02_problema}
+\input{secoes/03_gerenciamento}
+\input{secoes/04_sistema}
+\input{secoes/05_conceitual}
+\input{secoes/06_dados}
+\input{secoes/07_computacional}
+\input{secoes/08_vv}
+\input{secoes/09_experimentos}
+\input{secoes/10_resultados}
+\input{secoes/11_encerramento}
+\appendix
+\input{secoes/A_reproducao}
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}

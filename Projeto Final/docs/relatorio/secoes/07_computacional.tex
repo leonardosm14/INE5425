@@ -1,0 +1,67 @@
+\section{Desenvolvimento do modelo computacional}\label{sec:computacional}
+
+\subsection{Arquitetura no Ptolemy II}
+
+O modelo (\texttt{model/ptolemy/GantryLightField\_visual.xml}, gerado por \texttt{src/gen\_gantry.py}) usa o diretor \emph{Continuous}
+com solver \texttt{ExplicitRK45} (tolerância $10^{-6}$, passo máximo $T_s$). A Figura~\ref{fig:arq} resume a topologia, idêntica ao
+padrão ciberfísico do MS2.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small, >=Stealth,
+  a/.style={draw, fill=blue!6, minimum width=3.3cm, minimum height=1.1cm, align=center, rounded corners=1pt},
+  c/.style={draw, fill=green!10, minimum width=3.3cm, minimum height=1.1cm, align=center, rounded corners=1pt}]
+  \node[c] (pl) at (0,0) {\texttt{Planta}\\4 integradores};
+  \node[a] (am) at (5.2,0) {\texttt{Amostra}\\PeriodicSampler};
+  \node[a] (su) at (10.4,0) {\texttt{Supervisor}\\ModalModel (EFSM)};
+  \node[a] (zo) at (5.2,-2.6) {\texttt{SeguraU}\\ZeroOrderHold};
+  \node[a] (sw) at (0,-2.6) {\texttt{SeguraW}\\ZeroOrderHold};
+  \node[a] (lw) at (0,-5.0) {\texttt{LeW}\\LineReader};
+  \node[a] (lo) at (10.4,-2.6) {\texttt{EscreveVista}\\(CSV por vista)};
+  \node[a] (st) at (10.4,2.6) {\texttt{Parada}\\Stop};
+  \draw[->] (pl) -- node[above]{$x_s,v_s,x_c$} (am);
+  \draw[->] (am) -- node[above]{amostras} (su);
+  \draw[->] (su.south west) |- node[pos=.75, above]{$u$} (zo.east);
+  \draw[->] (zo.west) -- ++(-1.0,0) |- (pl.south east) ;
+  \draw[->] (lw) -- (sw); \draw[->] (sw) -- node[left]{$w$} (pl);
+  \draw[->] (su) -- node[right]{\texttt{vista}} (lo);
+  \draw[->] (su) -- node[right]{\texttt{fim}} (st);
+\end{tikzpicture}
+\caption{Topologia do modelo: planta contínua, amostragem periódica, supervisor EFSM, retenção de ordem zero e instrumentação.}\label{fig:arq}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Planta} (composite): quatro \texttt{Integrator} (um por estado) e duas \texttt{Expression} que calculam as acelerações $\dot v_s,\dot v_c$.
+  \item \textbf{Amostra}: \texttt{PeriodicSampler} (período $T_s$) amostra $x_s,v_s,x_c$; \texttt{CurrentTime} fornece o instante amostrado.
+  \item \textbf{Supervisor}: \texttt{ModalModel} sem refinamentos, com as 12 transições da Tabela~\ref{tab:efsm}; as expressões de guarda e as
+        ações de saída/atribuição usam as variáveis estendidas como parâmetros do modal.
+  \item \textbf{SeguraU/SeguraW}: \texttt{ZeroOrderHold} que mantém $u$ e $w$ constantes entre amostras.
+  \item \textbf{LeW}: \texttt{LineReader} + \texttt{StringToDouble} leem a perturbação (uma amostra por período) de arquivo gerado a partir da semente.
+  \item \textbf{Instrumentação}: \texttt{FormataVista}/\texttt{EscreveVista} registram, por vista, o instante e $e_{\max}$ em CSV; \texttt{Parada} encerra no estado \texttt{Fim}.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{ptolemy_modelo_completo.png}
+\caption{Modelo \texttt{GantryLightField\_visual.xml} no Vergil (grade $5\times5$, com os gráficos de posição, força e erro por vista).}\label{fig:ptolemy_modelo_completo}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{ptolemy_modelo_lote.png}
+\caption{Modelo \texttt{GantryLightField\_lote\_15x15.xml} (grade $15\times15$, sem gráficos, para execução em lote).}\label{fig:ptolemy_modelo_lote}
+\end{figure}
+
+
+\subsection{Condução de execuções e reprodutibilidade}
+
+O módulo \texttt{src/ptrun.py} gera o modelo para uma configuração, escreve a sequência de perturbação (\texttt{numpy.random.default\_rng(semente)}),
+executa \texttt{bin/ptexecute} em modo \emph{headless} e lê o CSV de saída. A mesma sequência de perturbação é fornecida à implementação de referência
+(\texttt{src/gantry\_ref.py}), de modo que duas execuções com mesma semente são comparáveis \emph{exatamente}. O custo é de $\sim$4--10~ms de CPU por
+amostra de controle (uma grade $5\times5$ leva $\sim$40~s; a $15\times15$, vários minutos).
+
+\subsection{Lições de implementação registradas}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item O \texttt{DEDirector}/\texttt{ContinuousDirector} exige \texttt{timeResolution} compatível com o horizonte; no Continuous o padrão ($10^{-10}$) limita o tempo máximo a $\sim10^8$~s.
+  \item Comparações de tempo com igualdade exata (\texttt{t-tent >= Texp}) falham por arredondamento; devem ter folga numérica.
+  \item O solver RK45 foi 5--10$\times$ mais rápido que o RK23 padrão para a mesma exatidão observável neste problema.
+  \item O Ptolemy não abre modelos em caminhos com espaços; as execuções em lote usam diretórios temporários sem espaços.
+\end{itemize}

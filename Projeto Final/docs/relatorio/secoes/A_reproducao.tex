@@ -1,0 +1,25 @@
+\section{Reprodutibilidade e estrutura do repositório}\label{sec:reproducao}
+
+\begin{lstlisting}
+Projeto Final/
+  README.md                  como reproduzir (ordem dos scripts)
+  Makefile                   alvos: dados, verificacao, experimentos, relatorio, zip
+  enunciado.txt, ModelagemSimulacaoDeSistemas.pdf   (insumos)
+  data/raw/manifesto_vistas.csv        proveniencia (arquivo, bytes, SHA-1)
+  data/processed/            disparidade bruta/valida, calibracao, parametros
+  src/                       codigo-fonte (Python); numerado na ordem de execucao
+    gantry_ref.py            implementacao independente (verificacao e varreduras)
+    gen_gantry.py, moml.py   geradores do modelo Ptolemy (MoML)
+    ptrun.py                 executa o Ptolemy headless
+    01_disparidade.py ... 08_modelos_entrega.py
+  model/ptolemy/             modelos Ptolemy II (abrir no Vergil)
+  results/{dados,tabelas,figuras}/
+  docs/relatorio/            este relatorio (LaTeX) e figuras
+\end{lstlisting}
+
+\textbf{Ambiente:} Linux; Python 3 com NumPy, SciPy, pandas, Matplotlib; JDK 11; Ptolemy II 11.1 (raiz indicada pela variável de ambiente \texttt{PTII}). \textbf{Ordem de execução:} \texttt{01\_disparidade} $\to$\allowbreak\ \texttt{02\_calibracao\_estimador} $\to$\allowbreak\ \texttt{03\_analise\_dados} $\to$\allowbreak
+\texttt{04\_verificacao\_validacao} $\to$\allowbreak\ \texttt{05\_experimentos} $\to$\allowbreak\ \texttt{06\_analise\_resultados} $\to$\allowbreak\ \texttt{07\_tabelas\_latex} $\to$\allowbreak\ \texttt{08\_modelos\_entrega}
+$\to$\allowbreak\ \texttt{pdflatex}. Os experimentos do Ptolemy exigem a variável de ambiente \texttt{PT\_RUNS} apontando para um diretório de trabalho \emph{sem espaços}.
+Os light fields originais (\emph{Bikes} e \emph{Greek}) \textbf{não} estão no \texttt{.zip}: podem ser baixados em \url{https://plenodb.jpeg.org/lf/pleno_lf}, junto aos demais light fields das condições de teste comuns (CTC) do JPEG Pleno.
+Devem estar em PPM (arquivos \texttt{TTT\_SSS.ppm}) em \texttt{data/lightfields/Bikes} e \texttt{data/lightfields/greek}, ou no diretório indicado pela variável \texttt{LF\_DIR}; o manifesto SHA-1 permite conferir os arquivos usados.
+Todas as medições derivadas estão incluídas, de modo que as etapas posteriores à medição não dependem dos originais.

@@ -1,0 +1,48 @@
+\section{Documentação, encerramento e lições aprendidas}\label{sec:encerramento}
+
+\subsection{Conclusões}
+
+\input{secoes/11a_conclusoes}
+
+\subsection{Limitações e ameaças à validade}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Parâmetros mecânicos assumidos} (Tabela~\ref{tab:param}): sem dados de um gantry real, não há validação operacional contra o sistema.
+        Os resultados valem \emph{comparativamente}, sob as hipóteses declaradas; tempos absolutos não devem ser tomados como previsão.
+  \item \textbf{Razão de linha de base $M=25$ assumida}: ela escala a tolerância; o efeito de $M$ é linear em $1/M$ e, portanto, as conclusões sobre
+        \emph{qual estratégia é melhor} são pouco sensíveis, mas o tempo absoluto depende de $\tau$.
+  \item \textbf{Disparidade medida em câmeras plenópticas} (linha de base pequena) e extrapolada por escala; cenas de gantry com oclusões e disparidades
+        não lineares podem ter caudas mais pesadas.
+  \item \textbf{Eixo único equivalente} e planta linear: ignora acoplamentos entre eixos, atrito de Coulomb, folgas e modos superiores.
+  \item \textbf{Grade reduzida $5\times5$} (24 movimentos); a escala linear com o tamanho da grade foi suposta, não testada.
+  \item \textbf{Escopo reduzido de fatores}: trajetória em raster, referência em degrau e amortecimento da câmera existem no modelo (e foram explorados em corridas auxiliares), mas não fazem parte das conclusões.
+  \item \textbf{Poucos controladores}: apenas dois conjuntos de ganhos (suave e agressivo); a conclusão sobre o papel do controlador é qualitativa.
+  \item \textbf{Sem ajuste de distribuições}: foi caracterizada a disparidade por quantis; o ajuste exploratório foi rejeitado pelo teste KS e não é usado pelo modelo.
+  \item \textbf{Variância não constante} dos indicadores de falha torna os $p$-valores do fatorial indicativos.
+\end{itemize}
+
+\subsection{Decisões, pendências e trabalhos futuros}
+
+As decisões estão na Tabela de decisões (Seção~\ref{sec:gerenciamento}). \textbf{Pendências:} (i) medição de parâmetros mecânicos de um gantry real para validação operacional; (ii) ligar $\varepsilon$ à perda de eficiência de codificação no TCC
+(por exemplo, medindo o aumento de taxa do codificador hexadeca-árvore quando vistas têm deslocamento sub-pixel); (iii) \emph{input shaping} e controle de duas
+massas como alternativas ao PD com referência suavizada.
+
+\subsection{Lições aprendidas}
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Validar o instrumento de medição antes de usar seus números.} O estimador de disparidade subestimava em $\sim$50\% a faixa de interesse;
+        sem o teste com verdade conhecida a tolerância teria sido superestimada por um fator $\sim$2.
+  \item \textbf{Verificação por implementação independente encontra erros que a inspeção não encontra}: um problema de arredondamento em comparações de tempo e um erro
+        de ordem de avaliação de atribuições na EFSM (trajetória raster) só apareceram ao comparar o Ptolemy com a referência.
+  \item \textbf{Estabilidade do controle discreto faz parte do modelo}: ganhos iniciais ($K_p=20000$) eram quase instáveis com $T_s=5$~ms e, com os ganhos nominais, $T_s\ge7{,}5$~ms já aumenta o tempo total em 22\%.
+  \item \textbf{O fator dominante nem sempre é o esperado}: a hipótese inicial privilegiava a estratégia de espera, mas a escolha do controlador domina o tempo total (Seção~\ref{sec:resultados}).
+  \item \textbf{Custo computacional molda o plano experimental}: o simulador de referência foi usado onde necessário e a referência verificada onde bastava.
+\end{enumerate}
+
+\subsection{Entregáveis e rastreabilidade}
+
+Todos os produtos do enunciado estão no repositório: documentos de inicialização e gerenciamento (Seção~\ref{sec:gerenciamento}); especificação do sistema (Seção~\ref{sec:sistema});
+modelo conceitual (Seção~\ref{sec:conceitual}); modelos computacionais em formato original (\texttt{model/ptolemy/*.xml}) e geradores; dados brutos (manifesto SHA-1)
+e tratados (\texttt{data/processed/}); evidências de V\&V (\texttt{results/tabelas/verificacao\_*.csv}, \texttt{validacao\_*.csv}); planos e resultados de experimentos
+(\texttt{results/dados/}); análises estatísticas (\texttt{results/tabelas/res\_*.csv}); este relatório; e \texttt{README.md} com a ordem de execução.
+A reprodutibilidade decorre de: sementes explícitas, perturbação lida de arquivo, geradores determinísticos de modelo e scripts numerados.

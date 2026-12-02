@@ -1,0 +1,108 @@
+\section{Inicialização, planejamento e gerenciamento do projeto}\label{sec:gerenciamento}
+
+\subsection{Termo de abertura}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.4cm}p{11.4cm}@{}}\toprule
+Título & Aquisição de light fields por câmera em estágio robotizado: tempo de captura, vibração e tolerância de posicionamento\\
+Motivação & Decidir estratégia de espera e controlador de um gantry de aquisição sem consumir tempo de hardware; elo anterior à codificação de light fields estudada no TCC do autor.\\
+Contexto & Disciplina INE5425; estudo acadêmico com dados reais de light fields e simulador \emph{open source} (Ptolemy~II).\\
+Decisão apoiada & Escolha de $T_w$, tipo de espera (fixa ou por sensor), ganhos do controlador e varredura.\\
+Viabilidade preliminar & Dados: dois light fields reais disponíveis (Bikes $15\times15$, Greek $9\times9$); simulador instalado e já usado pelo autor (MS2); dinâmica simples (4 estados); \textbf{não há} gantry nem dados mecânicos reais (limitação registrada, Seção~\ref{sec:sistema}). Conclusão: viável, com parâmetros mecânicos assumidos e análise de sensibilidade.\\
+Prazo & Entrega única no Moodle (arquivo \texttt{.zip}).\\\bottomrule
+\end{tabular}
+\caption{Termo de abertura do projeto.}
+\end{table}
+
+\subsection{Interessados, requisitos e restrições}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.3cm}p{4.2cm}p{7.3cm}@{}}\toprule
+Interessado & Papel & Interesse / requisito\\\midrule
+Autor (aluno) & executor, analista & projeto completo, reprodutível, metodologicamente correto\\
+Docente da disciplina & avaliador & rigor, coerência problema--modelo--dados--experimentos, V\&V\\
+Operador do gantry (hipotético) & usuário dos resultados & tempo total pequeno, vistas sem borramento\\
+Equipe de codificação (TCC) & cliente a jusante & vistas consistentes angularmente\\\bottomrule
+\end{tabular}
+\caption{Interessados.}
+\end{table}
+
+\textbf{Requisitos funcionais:} (RF1) simular a varredura completa de uma grade $n_c\times n_r$; (RF2) comparar espera fixa e por sensor;
+(RF3) registrar, por vista, o instante e o erro máximo de posição durante a exposição; (RF4) aceitar perturbação estocástica reprodutível.
+\textbf{Requisitos não funcionais:} (RNF1) modelo executável no Ptolemy~II; (RNF2) resultados reprodutíveis por sementes e arquivos de entrada;
+(RNF3) documentação em \LaTeX. \textbf{Restrições:} sem hardware real; custo computacional do Ptolemy (cerca de $4$--$10$~ms de CPU por amostra de controle);
+caminhos sem espaços para o Ptolemy; entrega em \texttt{.zip}.
+
+\subsection{Escopo e estrutura analítica (EAP)}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize, box/.style={draw, rounded corners=2pt, fill=blue!6, minimum height=8mm, inner sep=3pt, align=center}, lvl/.style={draw, fill=gray!10, minimum width=3.5cm, text width=3.3cm, minimum height=10mm, align=center, inner sep=2pt}]
+\node[box] (r) at (6.2,0) {Projeto: gantry de aquisição de light field};
+\node[lvl] (n0) at (1.8,-1.8) {1. Fundamentação e gerenciamento};
+\node[lvl] (n1) at (5.4,-1.8) {2. Especificação do sistema};
+\node[lvl] (n2) at (9.0,-1.8) {3. Modelo conceitual};
+\node[lvl] (n3) at (12.600000000000001,-1.8) {4. Dados e ferramentas};
+\node[lvl] (n4) at (1.8,-3.2) {5. Modelo computacional};
+\node[lvl] (n5) at (5.4,-3.2) {6. Verificação e validação};
+\node[lvl] (n6) at (9.0,-3.2) {7. Experimentos e análise};
+\node[lvl] (n7) at (12.600000000000001,-3.2) {8. Encerramento e documentação};
+\draw (r.south) -- ++(0,-3mm) -| (n0.north);
+\draw (r.south) -- ++(0,-3mm) -| (n1.north);
+\draw (r.south) -- ++(0,-3mm) -| (n2.north);
+\draw (r.south) -- ++(0,-3mm) -| (n3.north);
+\end{tikzpicture}
+\caption{EAP em nível 1 (correspondência direta com os capítulos do livro; itens 5 a 8 seguem a mesma ordem de execução).}
+\end{figure}
+
+\textbf{Dentro do escopo:} gantry de um eixo equivalente (movimentos de comprimento arbitrário), camera flexível, controlador discreto, perturbação,
+dados de disparidade de dois light fields. \textbf{Fora do escopo:} dinâmica 3D, controle do eixo ortogonal separadamente, calibração óptica,
+codificação das vistas (objeto do TCC), transmissão e armazenamento.
+
+\subsection{Atividades, responsabilidades, cronograma e recursos}
+
+Como projeto individual, todas as atividades têm o autor como responsável; as horas abaixo são estimativas de esforço e o
+cronograma realizado foi comprimido em um único dia (02/12/2026), o que levou à redução de escopo (eixo único equivalente, duas perguntas, fatorial $2^2$).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}clcl@{}}\toprule
+ID & Atividade & Esforço (h) & Entregável principal\\\midrule
+A1 & Leitura do enunciado e do livro; escolha do tema & 1,0 & Seção~\ref{sec:problema}\\
+A2 & Medição de disparidade e calibração do estimador & 2,0 & \texttt{data/}, \texttt{src/01--03}\\
+A3 & Modelo conceitual e implementação no Ptolemy II & 3,0 & \texttt{model/ptolemy/}\\
+A4 & Implementação de referência e verificação & 1,5 & \texttt{src/gantry\_ref.py}, \texttt{src/04}\\
+A5 & Planejamento e execução dos experimentos & 2,0 & \texttt{results/dados/}\\
+A6 & Análise estatística e relatório & 3,0 & este documento\\\bottomrule
+\end{tabular}
+\caption{Plano de atividades.}
+\end{table}
+
+\textbf{Recursos:} estação Linux (8 núcleos, 24~GB), JDK~11, Ptolemy~II 11.1 e Python 3 (NumPy, SciPy, pandas, Matplotlib).
+
+\subsection{Riscos}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}clccp{6.2cm}@{}}\toprule
+ID & Risco & Prob. & Impacto & Mitigação / status\\\midrule
+R1 & Ptolemy lento para grades grandes & alta & alto & grade $5\times5$ nos experimentos; verificação contra referência rápida; \emph{status}: tratado\\
+R2 & Dados de disparidade enviesados & média & alto & validação do estimador com deslocamentos conhecidos e calibração (Seção~\ref{sec:dados}); \emph{status}: ocorreu e foi corrigido\\
+R3 & Parâmetros mecânicos sem fonte real & alta & alto & declarar como hipótese; sensibilidade a $\zeta$ e aos ganhos; conclusões comparativas, não absolutas\\
+R4 & Divergência Ptolemy $\times$ referência & média & alto & teste V1; igualdade de tempos exigida\\\bottomrule
+\end{tabular}
+\caption{Registro de riscos.}
+\end{table}
+
+\subsection{Acompanhamento e registro de decisões}
+
+O acompanhamento foi feito por registro cronológico de decisões e desvios; as principais estão resumidas abaixo.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}cp{5.1cm}p{8.4cm}@{}}\toprule
+ID & Decisão & Justificativa\\\midrule
+D1 & Tema: aquisição por gantry (e não codificação em hardware) & maior generalidade e simplicidade; liga-se ao TCC sem exigir RTL\\
+D2 & Paradigma híbrido (contínuo + EFSM) & o sistema é um CPS; reutiliza o padrão do MS2\\
+D3 & Eixo único equivalente & dinâmica linear simétrica: apenas o comprimento do movimento importa\\
+D4 & Calibração do estimador de disparidade & V\&V revelou viés de $\sim$50\% abaixo de 0,25~px\\
+D5 & Ganhos $K_p=5000$, $K_d=80$, $T_s=5$~ms como nominais & ganhos iniciais ($K_p=20000$) eram sensíveis a $T_s$ (quase instáveis com $T_s=5$~ms)\\
+\end{tabular}
+\caption{Registro das principais decisões.}
+\end{table}

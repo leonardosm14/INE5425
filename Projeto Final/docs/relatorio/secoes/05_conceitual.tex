@@ -1,0 +1,115 @@
+\section{Modelo conceitual}\label{sec:conceitual}
+
+\subsection{Elementos, estados, variáveis e parâmetros}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.3cm}p{3.9cm}p{7.6cm}@{}}\toprule
+Tipo & Símbolo & Descrição (unidade)\\\midrule
+Estado contínuo & $x_s,v_s$ & posição e velocidade do estágio (m, m/s)\\
+Estado contínuo & $x_c,v_c$ & posição e velocidade da câmera (m, m/s)\\
+Estado discreto (EFSM) & \texttt{Mover, Assentar, Expor, Fim} & modo do supervisor\\
+Variáveis estendidas & $r,\;r_r,\;k_k,\;t_e,\;t_{ok},\;e_{\max}$ & alvo do movimento, referência suavizada, índice do movimento, instante de entrada no modo, início da janela dentro do limiar (sensor), erro máximo na exposição\\
+Entrada de controle & $u$ & força no estágio (N), saturada em $\pm F_{\max}$\\
+Entrada exógena & $w$ & perturbação de força na câmera (N)\\
+Saídas & $T$, $\{e_{\max}^{(j)}\}$ & tempo total; erro máximo de posição da câmera durante a exposição de cada vista $j$ (m)\\
+Métricas derivadas & $T$, $F$ & tempo total de aquisição; fração $F$ de vistas com $e_{\max}>\tau$ (tolerância de qualidade)\\\bottomrule
+\end{tabular}
+\caption{Elementos constitutivos do modelo conceitual.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.1cm}p{3.7cm}p{1.6cm}p{6.4cm}@{}}\toprule
+Parâmetro & Valor nominal & Origem & Observação\\\midrule
+$m_s$, $m_c$ & 1,0 kg; 0,3 kg & hipótese & estágio com carga e câmera leve\\
+$k$ & 1500 N/m & hipótese & $f\approx11$~Hz (câmera); autovalor verificado em V2\\
+$\zeta$ ($c_k=2\zeta\sqrt{km_c}$) & 0,02 & hipótese & fixo (não investigado)\\
+$c_s$; $F_{\max}$ & 2 N\,s/m; 60 N & hipótese & atrito viscoso; saturação do atuador\\
+$K_p$, $K_d$ & 5000 N/m, 80 N\,s/m (suave); 10000, 100 (agressivo) & projeto & fator C do DOE\\
+$T_s$ & 5 ms & projeto & V4: $+4{,}3\%$ em $T$ frente a 1~ms\\
+$b$ & 10 mm & hipótese & passo entre vistas\\
+$v_{\text{ref}}$ & 0 (degrau); 0,15 m/s & projeto & fator D; 0 desliga a suavização\\
+$T_w$ & 0,2 s (padrão) & projeto & espera fixa; varia em S1\\
+$\tau$ & 0,413 mm & \textbf{dados} & tolerância de qualidade (Greek, Seção~\ref{sec:dados})\\
+Limiar do sensor & $0{,}5\,\tau$ & projeto & margem varia em S2\\
+$T_h$, $T_{\exp}$ & 20 ms; 20 ms & hipótese & permanência no limiar; exposição\\
+$\sigma_w$ & 0,08 N & hipótese & perturbação branca\\\bottomrule
+\end{tabular}
+\caption{Parâmetros do modelo, valores nominais e origem (fato $\times$ hipótese $\times$ projeto).}\label{tab:param}
+\end{table}
+
+\subsection{Relações e regras de comportamento}
+
+\paragraph{Planta (contínua).} Duas massas acopladas, estado $\mathbf{x}=[x_s,v_s,x_c,v_c]^\top$:
+\begin{align}
+  m_s\dot v_s &= u - c_s v_s + k(x_c-x_s) + c_k(v_c-v_s), & \dot x_s &= v_s,\\
+  m_c\dot v_c &= -k(x_c-x_s) - c_k(v_c-v_s) + w, & \dot x_c &= v_c.
+\end{align}
+Entre amostras, $u$ e $w$ são constantes (segurador de ordem zero), de modo que a planta é linear por trechos e admite solução exata
+$\mathbf{x}_{n+1}=\mathbf{A}_d\mathbf{x}_n+\mathbf{B}_{u}u_n+\mathbf{B}_{w}w_n$ (usada na implementação de referência).
+
+\paragraph{Controle (discreto, período $T_s$).} Referência suavizada com limite de velocidade $v_{\text{ref}}$:
+$r_r \leftarrow r_r + \operatorname{sat}_{\pm v_{\text{ref}}T_s}(r-r_r)$ (ou $r_r=r$ se $v_{\text{ref}}\le0$), e laço PD saturado
+$u=\operatorname{sat}_{\pm F_{\max}}\!\big(K_p(r_r-x_s)-K_d v_s\big)$.
+
+\paragraph{Supervisor (EFSM).} A Figura~\ref{fig:efsm} e a Tabela~\ref{tab:efsm} descrevem a máquina de estados estendida. O alvo do $k$-ésimo movimento
+é $r\leftarrow r+\delta_k b$, com $\delta_k=1$ passo em geral e $\delta_k=n_c-1$ no \emph{raster} ao final de cada linha (retorno); na serpentina
+$\delta_k=1$ sempre. Isso é correto porque a planta é linear e simétrica: apenas $|\delta_k|$ importa.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, node distance=4.0cm, auto,
+  st/.style={draw, circle, minimum size=19mm, fill=blue!6, align=center, inner sep=1pt}]
+  \node[st] (m) {Mover};
+  \node[st, right=of m] (a) {Assentar};
+  \node[st, right=of a] (e) {Expor};
+  \node[st, below=2.1cm of a, fill=gray!15] (f) {Fim};
+  \draw[->] (m) -- node{chegou} (a);
+  \draw[->] (a) -- node{assentou} (e);
+  \draw[->] (e) to[bend right=40] node[above, align=center]{vista $j$ pronta,\\ $k_k<n_m$: próximo alvo} (m);
+  \draw[->] (e) -- node[right, pos=.45]{$k_k\ge n_m$} (f);
+  \draw[->] (m) to[loop above] node{} (m);
+  \draw[->] (a) to[loop above] node{espera} (a);
+  \draw[->] (e) to[loop above] node{expõe} (e);
+\end{tikzpicture}\\[4pt]
+\begin{minipage}{0.92\linewidth}\scriptsize
+\textbf{chegou}: $|r-x_s|<\epsilon_p\wedge|v_s|<\epsilon_v\wedge r_r=r$;\quad \textbf{assentou} (fixa): $t-t_e\ge T_w$; (sensor): $|x_c-r|<\theta$ por $T_h$;\quad
+\textbf{expõe}: $e_{\max}\leftarrow\max(e_{\max},|x_c-r|)$ até $t-t_e\ge T_{\exp}$.
+\end{minipage}
+\caption{EFSM do supervisor (4 estados; variáveis estendidas $r,r_r,k_k,t_e,t_{ok},e_{\max}$). Em todos os estados a saída $u$ do PD é
+emitida a cada amostra.}\label{fig:efsm}
+\end{figure}
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.3cm}|}\hline
+De $\to$ Para & Nome & Guarda & Ações\\\hline
+Mover$\to$Assentar & \texttt{m\_chega} & $|r-x_s|<\epsilon_p\wedge|v_s|<\epsilon_v\wedge|r-r_r|<10^{-12}$ & $t_e\!:=\!t$; $t_{ok}\!:=\!-1$\\ \hline
+Mover$\to$Mover & \texttt{m\_segue} & $\neg$ guarda anterior & atualiza $r_r$, emite $u$\\ \hline
+Assentar$\to$Expor & \texttt{a\_fixa\_ok} & $E{=}0\wedge t-t_e\ge T_w$ & $t_e\!:=\!t$; $e_{\max}\!:=\!0$\\ \hline
+Assentar$\to$Expor & \texttt{a\_sens\_ok} & $E{=}1\wedge|x_c-r|<\theta\wedge t_{ok}\ge0\wedge t-t_{ok}\ge T_h$ & idem\\ \hline
+Assentar$\to$Assentar & \texttt{a\_fixa\_esp}, \texttt{a\_sens\_ini}, \texttt{a\_sens\_esp}, \texttt{a\_sens\_fora} & espera; início/continuação/quebra da janela & $t_{ok}\!:=\!t$ ou $-1$\\ \hline
+Expor$\to$Expor & \texttt{e\_exp} & $t-t_e<T_{\exp}$ & $e_{\max}\!:=\!\max(e_{\max},|x_c-r|)$\\ \hline
+Expor$\to$Mover & \texttt{e\_prox} & $t-t_e\ge T_{\exp}\wedge k_k<n_m$ & emite \texttt{vista}$=e_{\max}$; $k_k\!+\!+$; $r\!+\!=\!\delta b$\\ \hline
+Expor$\to$Fim & \texttt{e\_fim} & $t-t_e\ge T_{\exp}\wedge k_k\ge n_m$ & emite \texttt{vista}, \texttt{fim}=true\\\hline
+\end{tabular}
+\caption{Transições da EFSM ($E$: estratégia, 0 fixa e 1 sensor; $\theta$: limiar do sensor; $n_m=n_cn_r-1$ movimentos). Comparações de tempo usam folga de $10^{-9}$~s.}\label{tab:efsm}
+\end{table}
+
+\subsection{Escolha e justificativa do paradigma}
+
+O sistema mistura \emph{dinâmica contínua} (mecânica) com \emph{lógica sequencial discreta} amostrada (controle e protocolo) --- um
+sistema ciberfísico híbrido. A Tabela~\ref{tab:paradigmas} compara os paradigmas do livro para a pergunta do estudo.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.8cm}p{4.4cm}p{6.4cm}@{}}\toprule
+Paradigma & Adequação & Decisão\\\midrule
+EDOs apenas & captura a vibração, mas não o protocolo (espera, sensor, sequência) & insuficiente isoladamente\\
+FSM apenas & captura o protocolo, mas não a física que decide quando assentar & insuficiente isoladamente\\
+\textbf{Modelagem híbrida (EDO + EFSM)} & captura ambos e a amostragem do controle & \textbf{escolhida}\\
+Simulação discreta de eventos & adequada se o tempo de assentamento fosse um dado; aqui ele é \emph{consequência} da dinâmica & descartada\\
+Cadeias de Markov / autômatos celulares & sem relação natural com o sistema & descartados\\\bottomrule
+\end{tabular}
+\caption{Critérios de escolha do paradigma.}\label{tab:paradigmas}
+\end{table}
+
+A heterogeneidade é composta no Ptolemy II com o diretor \emph{Continuous}: a planta (integradores) roda em tempo contínuo; o supervisor
+(\texttt{ModalModel}) é disparado pelas amostras periódicas e comunica-se com a planta por \emph{PeriodicSampler} (planta $\to$ supervisor) e
+\emph{ZeroOrderHold} (supervisor $\to$ planta), exatamente o padrão de ciberfísico usado no MS2.

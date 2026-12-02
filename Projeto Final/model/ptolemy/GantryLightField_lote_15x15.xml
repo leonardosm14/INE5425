@@ -1,0 +1,377 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN"
+    "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
+<entity name="GantryLightField_lote" class="ptolemy.actor.TypedCompositeActor">
+<property name="Continuous Director" class="ptolemy.domains.continuous.kernel.ContinuousDirector"><property name="_location" class="ptolemy.kernel.util.Location" value="[60, 30]"></property><property name="stopTime" class="ptolemy.data.expr.Parameter" value="100000.0"></property>
+<property name="maxStepSize" class="ptolemy.data.expr.Parameter" value="Ts"></property>
+<property name="errorTolerance" class="ptolemy.data.expr.Parameter" value="1e-06"></property>
+<property name="ODESolver" class="ptolemy.data.expr.StringParameter" value="ExplicitRK45Solver"></property>
+<property name="initStepSize" class="ptolemy.data.expr.Parameter" value="Ts/10"></property>
+</property>
+<property name="Nota" class="ptolemy.vergil.kernel.attributes.TextAttribute"><property name="text" class="ptolemy.kernel.util.StringAttribute" value="Gantry de aquisicao de light field (CPS hibrido)&#10;Planta de duas massas (estagio + camera flexivel) em tempo continuo;&#10;Supervisor = EFSM (Mover, Assentar, Expor, Fim) amostrada com periodo Ts + segurador de ordem zero."></property><property name="_location" class="ptolemy.kernel.util.Location" value="[300, 30]"></property>
+</property>
+<property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={40, 40, 1500, 880}, maximized=false}"></property>
+<property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1350, 740]"></property>
+<property name="ParametrosChave" class="ptolemy.vergil.kernel.attributes.TextAttribute"><property name="text" class="ptolemy.kernel.util.StringAttribute" value="Parametros (editar com duplo clique no fundo): ms=1.0 kg, mc=0.3 kg, k=1500.0 N/m, zeta=0.02, cs=2.0, Fmax=60.0 N;&#10;Kp=5000.0, Kd=80.0; Ts=0.005 s; passo b=0.01 m; grade 15x15; raster=0 (1=raster, 0=serpentina); vref=0.15 m/s;&#10;estrategia=1 (0=espera fixa Tw=0.2 s, 1=sensor, limiar 0.000206 m); Th=0.02 s; Texp=0.02 s; sigw=0.0 N"></property><property name="_location" class="ptolemy.kernel.util.Location" value="[60, 130]"></property>
+</property>
+<property name="ms" class="ptolemy.data.expr.Parameter" value="1.0"></property>
+<property name="mc" class="ptolemy.data.expr.Parameter" value="0.3"></property>
+<property name="k" class="ptolemy.data.expr.Parameter" value="1500.0"></property>
+<property name="zeta" class="ptolemy.data.expr.Parameter" value="0.02"></property>
+<property name="cs" class="ptolemy.data.expr.Parameter" value="2.0"></property>
+<property name="Fmax" class="ptolemy.data.expr.Parameter" value="60.0"></property>
+<property name="Kp" class="ptolemy.data.expr.Parameter" value="5000.0"></property>
+<property name="Kd" class="ptolemy.data.expr.Parameter" value="80.0"></property>
+<property name="Ts" class="ptolemy.data.expr.Parameter" value="0.005"></property>
+<property name="b" class="ptolemy.data.expr.Parameter" value="0.01"></property>
+<property name="nc" class="ptolemy.data.expr.Parameter" value="15"></property>
+<property name="nr" class="ptolemy.data.expr.Parameter" value="15"></property>
+<property name="raster" class="ptolemy.data.expr.Parameter" value="0"></property>
+<property name="vref" class="ptolemy.data.expr.Parameter" value="0.15"></property>
+<property name="estrategia" class="ptolemy.data.expr.Parameter" value="1"></property>
+<property name="Tw" class="ptolemy.data.expr.Parameter" value="0.2"></property>
+<property name="Th" class="ptolemy.data.expr.Parameter" value="0.02"></property>
+<property name="tolcam" class="ptolemy.data.expr.Parameter" value="0.000206"></property>
+<property name="tolpos" class="ptolemy.data.expr.Parameter" value="0.0002"></property>
+<property name="tolvel" class="ptolemy.data.expr.Parameter" value="0.01"></property>
+<property name="Texp" class="ptolemy.data.expr.Parameter" value="0.02"></property>
+<property name="sigw" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="ck" class="ptolemy.data.expr.Parameter" value="2*zeta*sqrt(k*mc)"></property>
+<property name="nm" class="ptolemy.data.expr.Parameter" value="224"></property>
+<entity name="Planta" class="ptolemy.actor.TypedCompositeActor">
+<port name="u" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="w" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="xs" class="ptolemy.actor.TypedIOPort"><property name="output"/></port>
+<port name="vs" class="ptolemy.actor.TypedIOPort"><property name="output"/></port>
+<port name="xc" class="ptolemy.actor.TypedIOPort"><property name="output"/></port>
+<port name="vc" class="ptolemy.actor.TypedIOPort"><property name="output"/></port>
+<entity name="Ivs" class="ptolemy.domains.continuous.lib.Integrator">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[420, 60]"></property>
+</entity>
+<entity name="Ixs" class="ptolemy.domains.continuous.lib.Integrator">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[420, 140]"></property>
+</entity>
+<entity name="Ivc" class="ptolemy.domains.continuous.lib.Integrator">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[420, 240]"></property>
+</entity>
+<entity name="Ixc" class="ptolemy.domains.continuous.lib.Integrator">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[420, 320]"></property>
+</entity>
+<entity name="Eas" class="ptolemy.actor.lib.Expression">
+<property name="expression" class="ptolemy.kernel.util.StringAttribute" value="(u - cs*vs + k*(xc-xs) + ck*(vc-vs))/ms"></property>
+<port name="u" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="vs" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="xs" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="xc" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="vc" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[230, 60]"></property>
+</entity>
+<entity name="Eac" class="ptolemy.actor.lib.Expression">
+<property name="expression" class="ptolemy.kernel.util.StringAttribute" value="(-k*(xc-xs) - ck*(vc-vs) + w)/mc"></property>
+<port name="w" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="xs" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="xc" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="vc" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<port name="vs" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[230, 240]"></property>
+</entity>
+<relation name="rU" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rW" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rXS" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rVS" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rXC" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rVC" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rAS" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rAC" class="ptolemy.actor.TypedIORelation"></relation>
+<link port="u" relation="rU"/>
+<link port="Eas.u" relation="rU"/>
+<link port="w" relation="rW"/>
+<link port="Eac.w" relation="rW"/>
+<link port="xs" relation="rXS"/>
+<link port="Ixs.state" relation="rXS"/>
+<link port="Eas.xs" relation="rXS"/>
+<link port="Eac.xs" relation="rXS"/>
+<link port="vs" relation="rVS"/>
+<link port="Ivs.state" relation="rVS"/>
+<link port="Ixs.derivative" relation="rVS"/>
+<link port="Eas.vs" relation="rVS"/>
+<link port="Eac.vs" relation="rVS"/>
+<link port="xc" relation="rXC"/>
+<link port="Ixc.state" relation="rXC"/>
+<link port="Eas.xc" relation="rXC"/>
+<link port="Eac.xc" relation="rXC"/>
+<link port="vc" relation="rVC"/>
+<link port="Ivc.state" relation="rVC"/>
+<link port="Ixc.derivative" relation="rVC"/>
+<link port="Eas.vc" relation="rVC"/>
+<link port="Eac.vc" relation="rVC"/>
+<link port="Eas.output" relation="rAS"/>
+<link port="Ivs.derivative" relation="rAS"/>
+<link port="Eac.output" relation="rAC"/>
+<link port="Ivc.derivative" relation="rAC"/>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[300, 330]"></property>
+</entity>
+<entity name="Supervisor" class="ptolemy.domains.modal.modal.ModalModel">
+<property name="initialStateName" class="ptolemy.kernel.util.StringAttribute" value="Mover"/>
+<property name="_tableauFactory" class="ptolemy.vergil.modal.modal.ModalTableauFactory"></property>
+<property name="r" class="ptolemy.data.expr.Parameter" value="((raster!=0 &amp;&amp; (0%nc==nc-1)) ? (nc-1) : 1)*b"></property>
+<property name="rr" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="kk" class="ptolemy.data.expr.Parameter" value="0"></property>
+<property name="tent" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="okIni" class="ptolemy.data.expr.Parameter" value="-1"></property>
+<property name="emax" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="rrN" class="ptolemy.data.expr.Parameter" value="function(r:double, rr:double) (vref&gt;0 ? rr + max(-vref*Ts, min(vref*Ts, r-rr)) : r)"></property>
+<property name="uPD" class="ptolemy.data.expr.Parameter" value="function(r:double, rr:double, xs:double, vs:double) max(-Fmax, min(Fmax, Kp*(rrN(r,rr)-xs) - Kd*vs))"></property>
+<property name="chegou" class="ptolemy.data.expr.Parameter" value="function(r:double, rr:double, xs:double, vs:double) abs(r-xs)&lt;tolpos &amp;&amp; abs(vs)&lt;tolvel &amp;&amp; abs(r-rr)&lt;1e-12"></property>
+<property name="dentro" class="ptolemy.data.expr.Parameter" value="function(xc:double, r:double) abs(xc-r)&lt;tolcam"></property>
+<property name="emx" class="ptolemy.data.expr.Parameter" value="function(emax:double, xc:double, r:double) max(emax, abs(xc-r))"></property>
+<property name="deltaProx" class="ptolemy.data.expr.Parameter" value="function(kk:int) ((raster!=0 &amp;&amp; ((kk+1)%nc==nc-1)) ? (nc-1) : 1)"></property>
+<port name="xs" class="ptolemy.domains.modal.modal.ModalPort"><property name="input"/></port>
+<port name="vs" class="ptolemy.domains.modal.modal.ModalPort"><property name="input"/></port>
+<port name="xc" class="ptolemy.domains.modal.modal.ModalPort"><property name="input"/></port>
+<port name="t" class="ptolemy.domains.modal.modal.ModalPort"><property name="input"/></port>
+<port name="u" class="ptolemy.domains.modal.modal.ModalPort"><property name="output"/></port>
+<port name="vista" class="ptolemy.domains.modal.modal.ModalPort"><property name="output"/></port>
+<port name="fim" class="ptolemy.domains.modal.modal.ModalPort"><property name="output"/></port>
+<entity name="_Controller" class="ptolemy.domains.modal.modal.ModalController">
+<port name="xs" class="ptolemy.domains.modal.modal.RefinementPort"><property name="input"/></port>
+<port name="vs" class="ptolemy.domains.modal.modal.RefinementPort"><property name="input"/></port>
+<port name="xc" class="ptolemy.domains.modal.modal.RefinementPort"><property name="input"/></port>
+<port name="t" class="ptolemy.domains.modal.modal.RefinementPort"><property name="input"/></port>
+<port name="u" class="ptolemy.domains.modal.modal.RefinementPort"><property name="input"/><property name="output"/></port>
+<port name="vista" class="ptolemy.domains.modal.modal.RefinementPort"><property name="input"/><property name="output"/></port>
+<port name="fim" class="ptolemy.domains.modal.modal.RefinementPort"><property name="input"/><property name="output"/></port>
+<entity name="Mover" class="ptolemy.domains.modal.kernel.State">
+<property name="isInitialState" class="ptolemy.data.expr.Parameter" value="true"></property>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[90, 260]"></property>
+</entity>
+<entity name="Assentar" class="ptolemy.domains.modal.kernel.State">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[330, 90]"></property>
+</entity>
+<entity name="Expor" class="ptolemy.domains.modal.kernel.State">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[590, 260]"></property>
+</entity>
+<entity name="Fim" class="ptolemy.domains.modal.kernel.State">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[330, 420]"></property>
+</entity>
+<relation name="m_chega" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="chegou(r, rr, xs, vs)"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr); tent = t; okIni = -1"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="m_segue" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="!chegou(r, rr, xs, vs)"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr)"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="a_fixa_ok" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="estrategia==0 &amp;&amp; t-tent&gt;=Tw-1e-9"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr); tent = t; emax = 0.0"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="a_fixa_esp" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="estrategia==0 &amp;&amp; t-tent&lt;Tw-1e-9"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr)"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="a_sens_ok" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="estrategia==1 &amp;&amp; dentro(xc, r) &amp;&amp; okIni&gt;=0 &amp;&amp; t-okIni&gt;=Th-1e-9"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr); tent = t; emax = 0.0"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="a_sens_ini" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="estrategia==1 &amp;&amp; dentro(xc, r) &amp;&amp; okIni&lt;0"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr); okIni = t"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="a_sens_esp" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="estrategia==1 &amp;&amp; dentro(xc, r) &amp;&amp; okIni&gt;=0 &amp;&amp; t-okIni&lt;Th-1e-9"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr)"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="a_sens_fora" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="estrategia==1 &amp;&amp; !dentro(xc, r)"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr); okIni = -1"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="e_fim" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="t-tent&gt;=Texp-1e-9 &amp;&amp; kk&gt;=nm"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs); vista = emx(emax, xc, r); fim = true"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr)"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="e_prox" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="t-tent&gt;=Texp-1e-9 &amp;&amp; kk&lt;nm"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs); vista = emx(emax, xc, r)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr); emax = 0.0; r = r + deltaProx(kk)*b; kk = kk+1; tent = t"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="e_exp" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="t-tent&lt;Texp-1e-9"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = uPD(r, rr, xs, vs)"></property>
+<property name="setActions" class="ptolemy.domains.modal.kernel.CommitActionsAttribute" value="rr = rrN(r, rr); emax = emx(emax, xc, r)"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<relation name="f_fim" class="ptolemy.domains.modal.kernel.Transition">
+<property name="guardExpression" class="ptolemy.kernel.util.StringAttribute" value="true"></property>
+<property name="outputActions" class="ptolemy.domains.modal.kernel.OutputActionsAttribute" value="u = 0.0"></property>
+<property name="exitAngle" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="gamma" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="reset" class="ptolemy.data.expr.Parameter" value="false"></property>
+</relation>
+<link port="Mover.outgoingPort" relation="m_chega"/>
+<link port="Assentar.incomingPort" relation="m_chega"/>
+<link port="Mover.outgoingPort" relation="m_segue"/>
+<link port="Mover.incomingPort" relation="m_segue"/>
+<link port="Assentar.outgoingPort" relation="a_fixa_ok"/>
+<link port="Expor.incomingPort" relation="a_fixa_ok"/>
+<link port="Assentar.outgoingPort" relation="a_fixa_esp"/>
+<link port="Assentar.incomingPort" relation="a_fixa_esp"/>
+<link port="Assentar.outgoingPort" relation="a_sens_ok"/>
+<link port="Expor.incomingPort" relation="a_sens_ok"/>
+<link port="Assentar.outgoingPort" relation="a_sens_ini"/>
+<link port="Assentar.incomingPort" relation="a_sens_ini"/>
+<link port="Assentar.outgoingPort" relation="a_sens_esp"/>
+<link port="Assentar.incomingPort" relation="a_sens_esp"/>
+<link port="Assentar.outgoingPort" relation="a_sens_fora"/>
+<link port="Assentar.incomingPort" relation="a_sens_fora"/>
+<link port="Expor.outgoingPort" relation="e_fim"/>
+<link port="Fim.incomingPort" relation="e_fim"/>
+<link port="Expor.outgoingPort" relation="e_prox"/>
+<link port="Mover.incomingPort" relation="e_prox"/>
+<link port="Expor.outgoingPort" relation="e_exp"/>
+<link port="Expor.incomingPort" relation="e_exp"/>
+<link port="Fim.outgoingPort" relation="f_fim"/>
+<link port="Fim.incomingPort" relation="f_fim"/>
+</entity>
+<relation name="rel_xs" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rel_vs" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rel_xc" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rel_t" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rel_u" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rel_vista" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="rel_fim" class="ptolemy.actor.TypedIORelation"></relation>
+<link port="xs" relation="rel_xs"/>
+<link port="_Controller.xs" relation="rel_xs"/>
+<link port="vs" relation="rel_vs"/>
+<link port="_Controller.vs" relation="rel_vs"/>
+<link port="xc" relation="rel_xc"/>
+<link port="_Controller.xc" relation="rel_xc"/>
+<link port="t" relation="rel_t"/>
+<link port="_Controller.t" relation="rel_t"/>
+<link port="u" relation="rel_u"/>
+<link port="_Controller.u" relation="rel_u"/>
+<link port="vista" relation="rel_vista"/>
+<link port="_Controller.vista" relation="rel_vista"/>
+<link port="fim" relation="rel_fim"/>
+<link port="_Controller.fim" relation="rel_fim"/>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[820, 330]"></property>
+</entity>
+<entity name="Amostra" class="ptolemy.domains.continuous.lib.PeriodicSampler">
+<property name="samplePeriod" class="ptolemy.data.expr.Parameter" value="Ts"></property>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[560, 330]"></property>
+</entity>
+<entity name="InstanteAmostra" class="ptolemy.actor.lib.CurrentTime">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[560, 440]"></property>
+</entity>
+<entity name="SeguraU" class="ptolemy.domains.continuous.lib.ZeroOrderHold">
+<property name="defaultValue" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[560, 230]"></property>
+</entity>
+<entity name="SeguraW" class="ptolemy.domains.continuous.lib.ZeroOrderHold">
+<property name="defaultValue" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[300, 230]"></property>
+</entity>
+<entity name="ZeroW" class="ptolemy.actor.lib.Const">
+<property name="value" class="ptolemy.data.expr.Parameter" value="0.0"></property>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[60, 250]"></property>
+</entity>
+<entity name="Parada" class="ptolemy.actor.lib.Stop">
+<property name="_location" class="ptolemy.kernel.util.Location" value="[1020, 400]"></property>
+</entity>
+<relation name="r_u" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_w" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_wh" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_uh" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_xs" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_vs" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_xc" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_xsS" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_vsS" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_xcS" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_t" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_vista" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_fim" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_trig" class="ptolemy.actor.TypedIORelation"></relation>
+<relation name="r_wl" class="ptolemy.actor.TypedIORelation"></relation>
+<link port="Planta.xs" relation="r_xs"/>
+<link port="Amostra.input" relation="r_xs"/>
+<link port="Planta.vs" relation="r_vs"/>
+<link port="Amostra.input" relation="r_vs"/>
+<link port="Planta.xc" relation="r_xc"/>
+<link port="Amostra.input" relation="r_xc"/>
+<link port="Amostra.output" relation="r_xsS"/>
+<link port="Amostra.output" relation="r_vsS"/>
+<link port="Amostra.output" relation="r_xcS"/>
+<link port="Supervisor.xs" relation="r_xsS"/>
+<link port="Supervisor.vs" relation="r_vsS"/>
+<link port="Supervisor.xc" relation="r_xcS"/>
+<link port="InstanteAmostra.trigger" relation="r_xsS"/>
+<link port="InstanteAmostra.output" relation="r_t"/>
+<link port="Supervisor.t" relation="r_t"/>
+<link port="Supervisor.u" relation="r_u"/>
+<link port="SeguraU.input" relation="r_u"/>
+<link port="SeguraU.output" relation="r_uh"/>
+<link port="Planta.u" relation="r_uh"/>
+<link port="ZeroW.trigger" relation="r_xsS"/>
+<link port="ZeroW.output" relation="r_w"/>
+<link port="SeguraW.input" relation="r_w"/>
+<link port="SeguraW.output" relation="r_wh"/>
+<link port="Planta.w" relation="r_wh"/>
+<link port="Supervisor.fim" relation="r_fim"/>
+<link port="Parada.input" relation="r_fim"/>
+<link port="Supervisor.vista" relation="r_vista"/>
+<entity name="FormataVista" class="ptolemy.actor.lib.Expression">
+<property name="expression" class="ptolemy.kernel.util.StringAttribute" value='toString(time)+","+toString(e)'></property>
+<port name="e" class="ptolemy.actor.TypedIOPort"><property name="input"/></port>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[820, 470]"></property>
+</entity>
+<entity name="EscreveVista" class="ptolemy.actor.lib.io.LineWriter">
+<property name="fileName" class="ptolemy.actor.parameters.FilePortParameter" value="log_vistas_15x15.csv"></property>
+<property name="_location" class="ptolemy.kernel.util.Location" value="[1000, 470]"></property>
+</entity>
+<relation name="r_fv" class="ptolemy.actor.TypedIORelation"></relation>
+<link port="FormataVista.e" relation="r_vista"/>
+<link port="FormataVista.output" relation="r_fv"/>
+<link port="EscreveVista.input" relation="r_fv"/>
+</entity>

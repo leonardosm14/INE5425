@@ -1,0 +1,12 @@
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+data/lightfields/
+results/runs/
